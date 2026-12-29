@@ -9,14 +9,10 @@
 > as such, per the project's honesty rule.
 
 ## Project 2 — End-to-End Boot Chain Profiling & Optimization (RISC-V, QEMU / EDK II)
-## 專案二 — 全開機鏈量測與優化（RISC-V，QEMU / EDK II 模擬）
 
-- EN: Profiled the full RISC-V boot chain (OpenSBI → EDK II → Linux) on QEMU (simulated timing); wrote a custom DXE driver (BootMarkDxe) exporting per-stage serial timestamps and built a five-stage boot-time budget — total boot 4.253 s (TCG, median of 5 runs), with the kernel-to-shell stage dominant at 74.1% (3.151 s).
-  中：在 QEMU 上量測 RISC-V 完整開機鏈（OpenSBI → EDK II → Linux，模擬時序），自寫 DXE 驅動（BootMarkDxe）輸出各階段串列時間戳，產出五段開機時間預算表 — 總開機 4.253 秒（TCG、5 次量測中位數），其中 kernel 到 shell 階段佔 74.1%（3.151 秒）為最大宗。
-- EN: Reduced total simulated boot time by 5.8% (4.253 s → 4.006 s, TCG median of 5; kernel segment −10.9%) by pruning unused kernel subsystems (IPv6, PCI) selected from initcall profiling, with per-change A/B measurements under a noise rule (≥5% shift and greater than baseline IQR); a third candidate (ISO 9660 filesystem) showed no significant difference and was not counted.
-  中：以 initcall 量測找出未用子系統並裁減（IPv6、PCI），將模擬總開機時間降低 5.8%（4.253 秒 → 4.006 秒，TCG、5 次量測中位數；kernel 段 −10.9%），每項優化均附改前/改後 A/B 對照並通過噪音門檻（變化 ≥5% 且大於基線 IQR）；第三個候選（ISO 9660 檔案系統）量測無顯著差異，未列入成果。
-- EN: Diagnosed and recovered an intentionally induced silent boot hang — a firmware image silently missing one DXE driver — using DEBUG serial output alone (driver-dispatch diff against a kept reference log), returning the chain to a successful boot 189 s after the broken boot started, including a deliberate 120 s observation window used to prove the hang.
-  中：定位並救回一次故意製造的無聲開機卡死（韌體映像悄悄少了一個 DXE 驅動），全程只靠除錯串列輸出（與保留的正常參考 log 做驅動派發差異比對），自故障開機起 189 秒後恢復成功開機，其中含刻意保留的 120 秒觀察窗以證明卡死屬實。
+- Profiled the full RISC-V boot chain (OpenSBI → EDK II → Linux) on QEMU (simulated timing); wrote a custom DXE driver (BootMarkDxe) exporting per-stage serial timestamps and built a five-stage boot-time budget — total boot 4.253 s (TCG, median of 5 runs), with the kernel-to-shell stage dominant at 74.1% (3.151 s).
+- Reduced total simulated boot time by 5.8% (4.253 s → 4.006 s, TCG median of 5; kernel segment −10.9%) by pruning unused kernel subsystems (IPv6, PCI) selected from initcall profiling, with per-change A/B measurements under a noise rule (≥5% shift and greater than baseline IQR); a third candidate (ISO 9660 filesystem) showed no significant difference and was not counted.
+- Diagnosed and recovered an intentionally induced silent boot hang — a firmware image silently missing one DXE driver — using DEBUG serial output alone (driver-dispatch diff against a kept reference log), returning the chain to a successful boot 189 s after the broken boot started, including a deliberate 120 s observation window used to prove the hang.
 
 ## Drafter's notes (not part of the bullets)
 
@@ -66,13 +62,15 @@ FPDT table** in the guest; root cause unproven within the time box.
 This is *why* BootMarkDxe exists, and the spike was fully reverted.
 
 **Still-open items.**
-- **U-Boot bootstage comparison spike: blocked.** The upstream
-  U-Boot tree cloned for the spike (2027.01-rc5) tripped the sandbox
-  environment's execution-risk check, which prohibits building or
-  otherwise processing it; proceeding needs Terry's explicit approval
-  (or a differently-supplied tree). A ready-to-run plan is recorded
-  in `results/budget/budget-uboot-v1.md`. **No U-Boot numbers exist**
-  and none are claimed anywhere in these bullets.
+- **U-Boot bootstage comparison spike: completed 2026-12-29** (after
+  Terry's explicit approval to process the cloned tree). U-Boot
+  2027.01-rc5, SPL → OpenSBI → U-Boot proper → the same kernel →
+  BOOT_OK; bootstage reset → start_kernel 2,222,128 µs in its own
+  table (`results/budget/budget-uboot-v1.md`). It is a cross-check by
+  a different method on a different firmware chain, so it is **not**
+  used in these bullets and its numbers are never merged with the
+  EDK II budget — it strengthens the bullet 1 story in an interview,
+  it does not change the bullet text.
 - **VisionFive 2 hardware validation: future work.** Every number
   above is simulated timing from QEMU. Real-board validation remains
   a planned upgrade, exactly as the plan's honesty rule requires —

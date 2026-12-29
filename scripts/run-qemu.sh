@@ -15,7 +15,7 @@
 #                    (shared with the P3 test farm — see configs/icount.md;
 #                    do not change one side without the other).
 #
-# Success判定 (for automation): the serial log contains the BOOT_OK sentinel
+# Success test (for automation): the serial log contains the BOOT_OK sentinel
 # once Linux reaches the shell (see docs/images.md). For a firmware-only boot
 # (no kernel), the UEFI Shell prompt "Shell>" is the success marker.
 set -euo pipefail
