@@ -113,9 +113,17 @@ docs/        method, optimization log, break-and-recover report
 Project plan approved 2026-12-28. W1 environment smoke **passed**
 2026-12-29: self-built OpenSBI v1.9 → self-built EDK II
 (`edk2-stable202611`, RiscVVirt) → UEFI Interactive Shell on QEMU 9.2.4,
-with all versions pinned in `configs/versions.md`. Full measurement
-milestones run Feb–Mar 2027. No timing results are published yet — any
-`[X]` you see in planning documents is a placeholder, not a measurement.
+with all versions pinned in `configs/versions.md`.
+
+W2 **passed** 2026-12-29: Linux 6.18.71 (LTS) + BusyBox 1.38.0 boots
+through the EDK II chain to a shell (fw_cfg kernel path, `BOOT_OK`
+sentinel live), and `BootMarkDxe` timestamps DXE from inside
+(`BOOTMARK,ENTRY/READY` markers in the serial log). An FPDT spike was run
+and produced a documented negative result — upstream RiscVVirt publishes
+no FPDT even with the driver added — which is why BootMarkDxe exists.
+Next: W3, the five-stage budget table. No timing results are published
+yet — any `[X]` you see in planning documents is a placeholder, not a
+measurement.
 
 ## License
 

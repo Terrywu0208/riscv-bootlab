@@ -1,0 +1,27 @@
+## @file
+#  BootLabPkg package declaration.
+#
+#  Hosts the riscv-bootlab boot-profiling components (currently BootMarkDxe)
+#  for the EDK II RiscVVirt (QEMU) platform.
+#
+#  Copyright (c) 2026, riscv-bootlab project. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = BootLabPkg
+  PACKAGE_GUID                   = 7C4A9B10-2E5D-4F33-9A61-0B8C5D2E7101
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  Include
+
+[Guids]
+  ## Token-space GUID for BootLabPkg.
+  gBootLabPkgTokenSpaceGuid      = { 0x7C4A9B10, 0x2E5D, 0x4F33, { 0x9A, 0x61, 0x0B, 0x8C, 0x5D, 0x2E, 0x71, 0x01 } }
+
+[Protocols]
+  ## Dummy protocol installed by BootMarkDxe purely as a dispatch marker;
+  ## its presence in the handle database means "BootMarkDxe ran".
+  gBootMarkProtocolGuid          = { 0xB0073A11, 0x5EED, 0x4D2A, { 0xA5, 0x3C, 0x19, 0x77, 0xC0, 0xDE, 0xBA, 0x11 } }
