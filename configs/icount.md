@@ -26,6 +26,13 @@ against new-setting numbers.
   The two data sets are never mixed or converted into each other
   (`docs/method.md`).
 
-Status: proposed by P2 with the W1 report (2026-12-29); takes effect when
-P3 confirms via the main chat. `scripts/run-qemu.sh --icount` already
+Status: proposed by P2 with the W1 report (2026-12-29) and **confirmed by
+P3 the same day** after P3 inspected this file, `run-qemu.sh` and
+`configs/versions.md`. In effect. `scripts/run-qemu.sh --icount`
 implements exactly this string.
+
+P3's operating notes (no file changes required on the P2 side): P3 calls
+`run-qemu.sh` with the fixed `-smp 2` / `-m 2048` shape, adds
+`--extra "-nic none"` for network-less runs, and judges boot success
+**only** by the serial-log sentinel (`BOOT_OK` / `Shell>`) — never by the
+script's exit code, which its own wrapper normalises.
