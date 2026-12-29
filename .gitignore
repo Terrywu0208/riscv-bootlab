@@ -1,0 +1,17 @@
+# Build output
+build/
+*.fd
+*.bin
+*.itb
+*.img
+*.dtb
+*.o
+*.efi
+
+# Raw measurement runs (only representative logs are committed, by hand)
+results/logs/raw/
+*.log.tmp
+
+# Editor / OS
+.vscode/
+.DS_Store
