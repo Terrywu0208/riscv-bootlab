@@ -121,9 +121,15 @@ sentinel live), and `BootMarkDxe` timestamps DXE from inside
 (`BOOTMARK,ENTRY/READY` markers in the serial log). An FPDT spike was run
 and produced a documented negative result — upstream RiscVVirt publishes
 no FPDT even with the driver added — which is why BootMarkDxe exists.
-Next: W3, the five-stage budget table. No timing results are published
-yet — any `[X]` you see in planning documents is a placeholder, not a
-measurement.
+W3 **done** 2026-12-29: the five-stage budget table is published in
+[`results/budget/budget-v1.md`](results/budget/budget-v1.md) — n=5 TCG
+baseline (total median 4.253 s host time, simulated timing; kernel →
+shell is 74 % of it) plus an n=3 icount determinism check (firmware
+phase identical to the tick; kernel phase spreads ~9 % at `-smp 2`,
+reported as found). First optimisation targets are named from the
+initcall Top-20. The U-Boot bootstage comparison spike is deferred —
+see `results/budget/budget-uboot-v1.md` for the blocker. Next: W4/W5
+optimisations, each with its own A/B record.
 
 ## License
 

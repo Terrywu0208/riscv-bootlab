@@ -10,4 +10,9 @@ Two tables, always separate: the EDK II main line and the U-Boot bootstage
 comparison chain. All values are simulated timing — see the README's
 honesty notice and `docs/method.md`.
 
-Status: no measurements yet (W1 bring-up in progress).
+Status: **budget v1 published** (W3, 2026-12-29) — EDK II main line:
+n=5 TCG baseline (total median 4.253 s host, simulated timing) + n=3
+icount determinism check, in `budget-v1.md` / `budget-v1.csv`, with
+`initcall-top20-v1.csv` alongside. The U-Boot comparison spike is
+**deferred** — see `budget-uboot-v1.md` for the exact blocker; it
+contains no numbers yet and must not be cited as if it did.
