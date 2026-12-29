@@ -174,15 +174,16 @@ the measured numbers filled in is at
 [`docs/resume-backfill.md`](docs/resume-backfill.md) — a draft for
 review only; no resume file has been touched.
 
-**Open item, stated plainly:** the U-Boot bootstage comparison spike
-is **blocked**, not done. The cloned upstream U-Boot tree tripped the
-sandbox environment's execution-risk check, which prohibits building
-or processing it; proceeding needs Terry's explicit approval (or a
-differently-supplied tree). The ready-to-run plan is in
-[`results/budget/budget-uboot-v1.md`](results/budget/budget-uboot-v1.md).
-No U-Boot numbers exist and none are claimed. VisionFive 2 hardware
-validation likewise remains future work, as the honesty notice at
-the top requires.
+**U-Boot comparison spike: completed** (2026-12-29, after Terry
+approved building the upstream tree). The SPL → OpenSBI → U-Boot
+proper chain booted the same kernel to a shell, and U-Boot
+bootstage was captured both at the prompt and from
+`/proc/device-tree/bootstage/` in Linux, in exact agreement. Its
+table lives in
+[`results/budget/budget-uboot-v1.md`](results/budget/budget-uboot-v1.md)
+— a separate method on a separate chain, never merged with the
+EDK II budget above. VisionFive 2 hardware validation remains
+future work, as the honesty notice at the top requires.
 
 ## License
 
