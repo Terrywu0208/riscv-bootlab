@@ -1,0 +1,318 @@
+From: Chia-En Wu <chiaen28@uw.edu>
+Date: Tue, 29 Dec 2026 07:47:00 -0000
+Subject: [PATCH] BootLabPkg: Add BootMarkDxe serial timestamp driver for
+ RiscVVirt
+
+Add BootLabPkg with BootMarkDxe, a minimal DXE driver that makes one
+point of the DXE phase externally observable for boot-time profiling
+of the RiscVVirt platform, and wire it into RiscVVirtQemu.
+
+BootMarkDxe does exactly one thing: at its entry point it reads the
+platform performance counter via TimerLib GetPerformanceCounter()
+(the RISC-V time CSR on RiscVVirt) and writes a fixed-format line
+straight to the serial port with SerialPortLib:
+
+    BOOTMARK,ENTRY,<counter>
+    BOOTMARK,READY,<counter>
+
+ENTRY is emitted when the entry point starts; READY after the driver
+has installed its dummy protocol (gBootMarkProtocolGuid, a NULL
+interface whose presence in the handle database is the in-band proof
+that the driver was dispatched). SerialPortLib is used instead of
+DebugLib on purpose: DEBUG() output is compiled out of RELEASE
+builds, while a profiling anchor is most needed in the RELEASE
+firmware that is actually measured. The driver claims nothing about
+any other boot phase; it marks its own dispatch only.
+
+Why not use FPDT? RiscVVirt wires PerformanceLib into its DSC but
+does not include FirmwarePerformanceDxe, so no Firmware Performance
+Data Table is ever published on this platform (and the documented
+QEMU configuration boots with acpi=off in any case). This was also
+verified experimentally on edk2-stable202611: adding
+FirmwarePerformanceDxe to the platform (plus the LockBoxLib instance
+it needs and RiscVVirt does not map) and booting Linux with ACPI
+enabled still produced no FPDT in /sys/firmware/acpi/tables/. A
+serial marker is the mechanism that works on this platform today;
+the guest-side counter values additionally share the time CSR with
+OpenSBI and Linux, which makes cross-stage alignment possible.
+
+Integration touches two platform files: one component entry in
+RiscVVirtQemu.dsc [Components] (with a short comment block) and one
+INF line in RiscVVirtQemu.fdf, next to QemuKernelLoaderFsDxe.
+BootLabPkg is
+expected at the root of the workspace (in-tree, or via
+PACKAGES_PATH), like any other EDK II package.
+
+Validated on QEMU virt (simulated environment): markers observed in
+RELEASE and DEBUG RiscVVirt builds with monotonically increasing
+counters (10 MHz timebase); the ENTRY-to-READY span measures the
+driver's own dispatch slice (~1 ms), nothing more.
+
+Signed-off-by: Chia-En Wu <chiaen28@uw.edu>
+---
+ BootLabPkg/BootLabPkg.dec              | 27 +
+ BootLabPkg/BootMarkDxe/BootMarkDxe.c   | 120 +
+ BootLabPkg/BootMarkDxe/BootMarkDxe.inf | 39 +
+ BootLabPkg/Include/Protocol/BootMark.h | 20 +
+ OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc    | 5 +
+ OvmfPkg/RiscVVirt/RiscVVirtQemu.fdf    | 1 +
+ 6 files changed, 212 insertions(+)
+
+diff --git a/BootLabPkg/BootLabPkg.dec b/BootLabPkg/BootLabPkg.dec
+new file mode 100644
+index 0000000..a4f3711
+--- /dev/null
++++ b/BootLabPkg/BootLabPkg.dec
+@@ -0,0 +1,27 @@
++## @file
++#  BootLabPkg package declaration.
++#
++#  Hosts the riscv-bootlab boot-profiling components (currently BootMarkDxe)
++#  for the EDK II RiscVVirt (QEMU) platform.
++#
++#  Copyright (c) 2026, riscv-bootlab project. All rights reserved.
++#  SPDX-License-Identifier: BSD-2-Clause-Patent
++##
++
++[Defines]
++  DEC_SPECIFICATION              = 0x00010005
++  PACKAGE_NAME                   = BootLabPkg
++  PACKAGE_GUID                   = 7C4A9B10-2E5D-4F33-9A61-0B8C5D2E7101
++  PACKAGE_VERSION                = 0.1
++
++[Includes]
++  Include
++
++[Guids]
++  ## Token-space GUID for BootLabPkg.
++  gBootLabPkgTokenSpaceGuid      = { 0x7C4A9B10, 0x2E5D, 0x4F33, { 0x9A, 0x61, 0x0B, 0x8C, 0x5D, 0x2E, 0x71, 0x01 } }
++
++[Protocols]
++  ## Dummy protocol installed by BootMarkDxe purely as a dispatch marker;
++  ## its presence in the handle database means "BootMarkDxe ran".
++  gBootMarkProtocolGuid          = { 0xB0073A11, 0x5EED, 0x4D2A, { 0xA5, 0x3C, 0x19, 0x77, 0xC0, 0xDE, 0xBA, 0x11 } }
+diff --git a/BootLabPkg/BootMarkDxe/BootMarkDxe.c b/BootLabPkg/BootMarkDxe/BootMarkDxe.c
+new file mode 100644
+index 0000000..7e143ba
+--- /dev/null
++++ b/BootLabPkg/BootMarkDxe/BootMarkDxe.c
+@@ -0,0 +1,120 @@
++/** @file
++  BootMarkDxe - serial boot-timestamp marker driver for riscv-bootlab.
++
++  This driver's only job is to make one point in the DXE phase externally
++  observable: when the DXE dispatcher runs this driver's entry point, the
++  driver reads the platform performance counter (TimerLib, which on
++  RiscVVirt is the RISC-V time CSR via RiscV64CpuTimerLib) and writes a
++  fixed-format line straight to the serial port with SerialPortLib:
++
++      BOOTMARK,ENTRY,<counter>
++      BOOTMARK,READY,<counter>
++
++  SerialPortLib is used instead of DebugLib on purpose: DEBUG() output is
++  compiled out of RELEASE builds, while these markers must also exist in
++  the RELEASE firmware this project measures.
++
++  The driver claims nothing about any other boot phase. It marks its own
++  dispatch - ENTRY when its entry point starts, READY after it has
++  installed its (dummy) protocol interface - and nothing more.
++
++  Copyright (c) 2026, riscv-bootlab project. All rights reserved.
++  SPDX-License-Identifier: BSD-2-Clause-Patent
++**/
++
++#include <Uefi.h>
++#include <Library/UefiDriverEntryPoint.h>
++#include <Library/UefiBootServicesTableLib.h>
++#include <Library/TimerLib.h>
++#include <Library/SerialPortLib.h>
++#include <Library/BaseLib.h>
++#include <Protocol/BootMark.h>
++
++//
++// Emit "BOOTMARK,<Tag>,<Counter>\r\n" on the serial port.
++// The counter is rendered by hand (no PrintLib) to keep the driver's
++// library surface - and therefore its own footprint on the boot it
++// measures - as small as possible.
++//
++STATIC
++VOID
++BootMarkEmit (
++  IN CONST CHAR8  *Tag,
++  IN UINT64       Counter
++  )
++{
++  CHAR8   Buffer[48];
++  CHAR8   Digits[20];
++  UINTN   Pos;
++  UINTN   NumDigits;
++  UINTN   Index;
++
++  Pos = 0;
++  for (Index = 0; Tag[Index] != '\0'; Index++) {
++    Buffer[Pos++] = Tag[Index];
++  }
++
++  Buffer[Pos++] = ',';
++
++  NumDigits = 0;
++  if (Counter == 0) {
++    Digits[NumDigits++] = '0';
++  } else {
++    while (Counter > 0) {
++      Digits[NumDigits++] = (CHAR8)('0' + (Counter % 10));
++      Counter            /= 10;
++    }
++  }
++
++  while (NumDigits > 0) {
++    Buffer[Pos++] = Digits[--NumDigits];
++  }
++
++  Buffer[Pos++] = '\r';
++  Buffer[Pos++] = '\n';
++
++  SerialPortWrite ((UINT8 *)Buffer, Pos);
++}
++
++/**
++  Entry point of BootMarkDxe.
++
++  @param[in] ImageHandle  The firmware allocated handle for the EFI image.
++  @param[in] SystemTable  A pointer to the EFI System Table.
++
++  @retval EFI_SUCCESS     The markers were emitted and the dummy protocol
++                          was installed.
++  @retval Others          Protocol installation failed (the ENTRY marker
++                          has still been emitted).
++**/
++EFI_STATUS
++EFIAPI
++BootMarkDxeEntryPoint (
++  IN EFI_HANDLE        ImageHandle,
++  IN EFI_SYSTEM_TABLE  *SystemTable
++  )
++{
++  EFI_STATUS  Status;
++  EFI_HANDLE  Handle;
++
++  BootMarkEmit ("BOOTMARK,ENTRY", GetPerformanceCounter ());
++
++  //
++  // Install the dummy marker protocol: its presence in the handle
++  // database is the in-band proof that this driver was dispatched.
++  //
++  Handle = NULL;
++  Status = gBS->InstallMultipleProtocolInterfaces (
++                  &Handle,
++                  &gBootMarkProtocolGuid,
++                  NULL,
++                  NULL
++                  );
++  if (EFI_ERROR (Status)) {
++    return Status;
++  }
++
++  BootMarkEmit ("BOOTMARK,READY", GetPerformanceCounter ());
++
++  return EFI_SUCCESS;
++}
+diff --git a/BootLabPkg/BootMarkDxe/BootMarkDxe.inf b/BootLabPkg/BootMarkDxe/BootMarkDxe.inf
+new file mode 100644
+index 0000000..3421a77
+--- /dev/null
++++ b/BootLabPkg/BootMarkDxe/BootMarkDxe.inf
+@@ -0,0 +1,39 @@
++## @file
++#  BootMarkDxe - serial boot-timestamp marker driver for riscv-bootlab.
++#
++#  A minimal DXE driver whose entry point stamps the platform performance
++#  counter to the serial port (via SerialPortLib, not DebugLib, so the
++#  markers appear in RELEASE builds too). It marks only its own dispatch:
++#  one line on entry, one line after installing its dummy protocol.
++#
++#  Copyright (c) 2026, riscv-bootlab project. All rights reserved.
++#  SPDX-License-Identifier: BSD-2-Clause-Patent
++##
++
++[Defines]
++  INF_VERSION                    = 0x00010005
++  BASE_NAME                      = BootMarkDxe
++  FILE_GUID                      = 3D2E1F90-8B4C-4A77-9E01-5F6D2C9B44AA
++  MODULE_TYPE                    = DXE_DRIVER
++  VERSION_STRING                 = 1.0
++  ENTRY_POINT                    = BootMarkDxeEntryPoint
++
++[Sources]
++  BootMarkDxe.c
++
++[Packages]
++  MdePkg/MdePkg.dec
++  BootLabPkg/BootLabPkg.dec
++
++[LibraryClasses]
++  UefiDriverEntryPoint
++  UefiBootServicesTableLib
++  TimerLib
++  SerialPortLib
++  BaseLib
++
++[Protocols]
++  gBootMarkProtocolGuid          ## PRODUCES
++
++[Depex]
++  TRUE
+diff --git a/BootLabPkg/Include/Protocol/BootMark.h b/BootLabPkg/Include/Protocol/BootMark.h
+new file mode 100644
+index 0000000..df7e401
+--- /dev/null
++++ b/BootLabPkg/Include/Protocol/BootMark.h
+@@ -0,0 +1,20 @@
++/** @file
++  BootMark protocol - a dummy marker protocol.
++
++  BootMarkDxe installs this protocol (with a NULL interface) purely so
++  that its dispatch leaves a queryable trace in the UEFI handle database.
++  The protocol has no members and no consumer; it is not an API.
++
++  Copyright (c) 2026, riscv-bootlab project. All rights reserved.
++  SPDX-License-Identifier: BSD-2-Clause-Patent
++**/
++
++#ifndef BOOT_MARK_H_
++#define BOOT_MARK_H_
++
++///
++/// The BootMark protocol GUID. Installed by BootMarkDxe as a marker only.
++///
++extern EFI_GUID  gBootMarkProtocolGuid;
++
++#endif
+diff --git a/OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc b/OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc
+index a217ca1..964d1aa 100644
+--- a/OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc
++++ b/OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc
+@@ -606,6 +606,11 @@
+       NULL|OvmfPkg/Fdt/FdtPciPcdProducerLib/FdtPciPcdProducerLib.inf
+   }
+ 
++  #
++  # riscv-bootlab: serial boot-timestamp marker driver (W2)
++  #
++  BootLabPkg/BootMarkDxe/BootMarkDxe.inf
++
+ !if $(CAPSULE_ENABLE) == TRUE
+   MdeModulePkg/Universal/EsrtFmpDxe/EsrtFmpDxe.inf
+   MdeModulePkg/Application/CapsuleApp/CapsuleApp.inf {
+diff --git a/OvmfPkg/RiscVVirt/RiscVVirtQemu.fdf b/OvmfPkg/RiscVVirt/RiscVVirtQemu.fdf
+index e20af2a..fa7710a 100644
+--- a/OvmfPkg/RiscVVirt/RiscVVirtQemu.fdf
++++ b/OvmfPkg/RiscVVirt/RiscVVirtQemu.fdf
+@@ -172,6 +172,7 @@
+ INF  MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
+ INF  MdeModulePkg/Application/UiApp/UiApp.inf
+ INF  OvmfPkg/QemuKernelLoaderFsDxe/QemuKernelLoaderFsDxe.inf
++INF  BootLabPkg/BootMarkDxe/BootMarkDxe.inf
+ 
+ #
+ # Networking stack

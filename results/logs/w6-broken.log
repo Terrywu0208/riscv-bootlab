@@ -1,0 +1,1160 @@
+# serial_logger run: /home/hatch/workspace/riscv-bootlab-w1/xpack-qemu/bin/qemu-system-riscv64 -M virt,pflash0=pflash0,pflash1=pflash1,acpi=off -m 2048 -smp 2 -bios /home/hatch/workspace/riscv-bootlab-w1/src/opensbi/build/platform/generic/firmware/fw_dynamic.bin -blockdev node-name=pflash0,driver=file,read-only=on,filename=/home/hatch/workspace/riscv-bootlab-w1/w6/run-broken/RISCV_VIRT_CODE.fd -blockdev node-name=pflash1,driver=file,filename=/tmp/riscv-bootlab-run-_5h6cdx2/VARS.fd -kernel /home/hatch/workspace/riscv-bootlab-w1/w45-runs/images/Image-combined -append console=ttyS0 earlycon=sbi -display none -monitor none -chardev socket,id=ser0,path=/tmp/riscv-bootlab-run-_5h6cdx2/ser.sock,server=on,wait=off -serial chardev:ser0
+# mode: TCG
+[    0.555] 
+[    0.555] OpenSBI v1.9
+[    0.555]    ____                    _____ ____ _____
+[    0.556]   / __ \                  / ____|  _ \_   _|
+[    0.556]  | |  | |_ __   ___ _ __ | (___ | |_) || |
+[    0.556]  | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+[    0.556]  | |__| | |_) |  __/ | | |____) | |_) || |_
+[    0.556]   \____/| .__/ \___|_| |_|_____/|____/_____|
+[    0.556]         | |
+[    0.557]         |_|
+[    0.557] 
+[    0.573] Platform Name               : riscv-virtio,qemu
+[    0.573] Platform Features           : medeleg
+[    0.574] Platform HART Count         : 2
+[    0.574] Platform HART Protection    : pmp
+[    0.574] Platform IPI Device         : aclint-mswi
+[    0.575] Platform Timer Device       : aclint-mtimer @ 10000000Hz
+[    0.575] Platform Console Device     : uart8250
+[    0.575] Platform HSM Device         : ---
+[    0.575] Platform PMU Device         : ---
+[    0.576] Platform Reboot Device      : syscon-reboot
+[    0.576] Platform Shutdown Device    : syscon-poweroff
+[    0.576] Platform Suspend Device     : ---
+[    0.576] Platform CPPC Device        : ---
+[    0.577] Firmware Base               : 0x80000000
+[    0.578] Firmware Size               : 356 KB
+[    0.578] Firmware RW Offset          : 0x40000
+[    0.578] Firmware RW Size            : 100 KB
+[    0.578] Firmware Heap Offset        : 0x4f000
+[    0.579] Firmware Heap Size          : 40 KB (total), 0 KB (reserved), 14 KB (used), 25 KB (free)
+[    0.579] Firmware Scratch Size       : 4096 B (total), 1664 B (used), 2432 B (free)
+[    0.579] Runtime SBI Version         : 3.0
+[    0.580] Standard SBI Extensions     : time,rfnc,ipi,base,hsm,srst,pmu,dbcn,fwft,legacy,dbtr,sse,mpxy
+[    0.580] Experimental SBI Extensions : none
+[    0.580] 
+[    0.581] Domain0 Name                : root
+[    0.581] Domain0 Init Order          : 0xffffffff
+[    0.581] Domain0 Boot HART           : 0
+[    0.582] Domain0 HARTs               : 0x0*,0x1*
+[    0.582] Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+[    0.583] Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+[    0.583] Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+[    0.584] Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+[    0.584] Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+[    0.585] Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+[    0.585] Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+[    0.586] Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+[    0.586] Domain0 Next Address        : 0x0000000020000000
+[    0.586] Domain0 Next Arg1           : 0x00000000bfe00000
+[    0.587] Domain0 Next Mode           : S-mode
+[    0.587] Domain0 Wid                 : unsupported
+[    0.587] Domain0 Widdeleg            : unsupported
+[    0.587] Domain0 SysReset            : yes
+[    0.587] Domain0 SysSuspend          : yes
+[    0.587] 
+[    0.588] Boot HART ID                : 0
+[    0.588] Boot HART Domain            : root
+[    0.588] Boot HART Priv Version      : v1.12
+[    0.589] Boot HART Base ISA          : rv64imafdch
+[    0.589] Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu,f,d
+[    0.590] Boot HART PMP Count         : 16
+[    0.590] Boot HART PMP Granularity   : 2 bits
+[    0.590] Boot HART PMP Address Bits  : 54
+[    0.590] Boot HART MHPM Info         : 16 (0x0007fff8)
+[    0.591] Boot HART Debug Triggers    : 2 triggers
+[    0.591] Boot HART MIDELEG           : 0x0000000000001666
+[    0.591] Boot HART MEDELEG           : 0x0000000000f4b509
+[    0.591] Boot HART M-mode World ID   : unsupported
+[    0.596] SecStartupPlatform() BootHartId: 0x0, DeviceTreeAddress=0xBFE00000
+[    0.596] SecPEIlessStartup(): TempRAM Base: 0x82000000, TempRAM Size: 0x1FFE000
+[    0.597] SecPEIlessStartup() BFV Base: 0x20000000, StackBase: 0x83FFA000, StackSize: 0x4000
+[    0.600] MemoryInitialization: System RAM @ 0x80000000 - 0xFFFFFFFF
+[    0.603] AddReservedMemoryMap: Adding Reserved Memory Addr = 0x80000000, Size = 0x40000
+[    0.603] AddReservedMemoryMap: Adding Reserved Memory Addr = 0x80040000, Size = 0x20000
+[    0.605] PlatformInitialization: Build FDT HOB - FDT at address: 0xBFE00000 
+[    0.980] Loading DxeCore at 0x0083A28000 EntryPoint=0x0083A282F6
+[    0.984] CoreInitializeMemoryServices:
+[    0.984]   BaseAddress - 0x83FFE000 Length - 0x7C002000 MinimalMemorySizeNeeded - 0x1D2000
+[    0.989] AllocateMemoryTypeInformationBins: Allocated 0xFFE3D000 - 0xFFFFEFFF for memory bins
+[    0.994] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B 83A59F80
+[    0.996] ProtectUefiImageCommon - 0x83A59F80
+[    0.997]   - 0x0000000083A28000 - 0x000000000004E000
+[    1.003] Resource Descriptor HOBs:
+[    1.004] Index Ver Type       Range                             Capabilities     MemoryAttr       Owner
+[    1.004] ===== === ========== ================================= ================ ================= ====================================
+[    1.005]     0  v1 0x00000000 0000000080000000-00000000FFFFFFFF 0000000000003C07 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.006]     1  v1 0x00000001 0000000010000000-0000000010000FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.006]     2  v1 0x00000001 0000000010100000-0000000010100FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.007]     3  v1 0x00000001 0000000010008000-0000000010008FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.008]     4  v1 0x00000001 0000000010007000-0000000010007FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.008]     5  v1 0x00000001 0000000010006000-0000000010006FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.009]     6  v1 0x00000001 0000000010005000-0000000010005FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.009]     7  v1 0x00000001 0000000010004000-0000000010004FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.010]     8  v1 0x00000001 0000000010003000-0000000010003FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.011]     9  v1 0x00000001 0000000010002000-0000000010002FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.011]    10  v1 0x00000001 0000000010001000-0000000010001FFF 0000000000000407 0000000000000000 00000000-0000-0000-0000-000000000000
+[    1.012] 
+[    1.012] GCD Addressable Memory Space:
+[    1.012] GCDMemType Range                             Capabilities     Attributes
+[    1.012] ========== ================================= ================ ================
+[    1.013] NonExist   0000000000000000-000000000FFFFFFF 0000000000000000 0000000000000000
+[    1.013] MMIO       0000000010000000-0000000010008FFF C700000000000001 0000000000000000
+[    1.013] NonExist   0000000010009000-00000000100FFFFF 0000000000000000 0000000000000000
+[    1.014] MMIO       0000000010100000-0000000010100FFF C700000000000001 0000000000000000
+[    1.014] NonExist   0000000010101000-000000007FFFFFFF 0000000000000000 0000000000000000
+[    1.014] SystemMem  0000000080000000-00000000FFFFFFFF 800000000000000F 0000000000000000
+[    1.014] NonExist   0000000100000000-00FFFFFFFFFFFFFF 0000000000000000 0000000000000000
+[    1.014] 
+[    1.020] DxeMain: MemoryBaseAddress=0x83FFE000 MemoryLength=0x7C002000
+[    1.025] HOBLIST address in DXE = 0xFFE3B018
+[    1.026] Memory Allocation 0x00000004 0x83FFA000 - 0x83FFDFFF
+[    1.026] Memory Allocation 0x00000000 0x80000000 - 0x8003FFFF
+[    1.026] Memory Allocation 0x00000000 0x80040000 - 0x8005FFFF
+[    1.026] Memory Allocation 0x00000004 0x83FF7000 - 0x83FF9FFF
+[    1.026] Memory Allocation 0x00000004 0x83FE7000 - 0x83FF6FFF
+[    1.027] Memory Allocation 0x00000004 0x83A76000 - 0x83FE6FFF
+[    1.027] Memory Allocation 0x00000003 0x83A28000 - 0x83A75FFF
+[    1.027] Memory Allocation 0x00000003 0x83A28000 - 0x83A75FFF
+[    1.027] FV Hob            0x83A76010 - 0x83FE600F
+[    1.027] FV2 Hob           0x83A76010 - 0x83FE600F
+[    1.028]                   27A72E80-3118-4C0C-8673-AA5B4EFA9613 - 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792
+[    1.028] FV3 Hob           0x83A76010 - 0x83FE600F - 0x0 - 0x1
+[    1.028]                   27A72E80-3118-4C0C-8673-AA5B4EFA9613 - 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792
+[    1.029] InstallProtocolInterface: D8117CFE-94A6-11D4-9A3A-0090273FC14D 83A59B48
+[    1.031] InstallProtocolInterface: 8F644FA9-E850-4DB1-9CE2-0B44698E8DA4 FFE36B30
+[    1.032] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FFE36E98
+[    1.036] InstallProtocolInterface: 220E73B6-6BDB-4413-8405-B974B108619A FFE368B0
+[    1.037] InstallProtocolInterface: FC1BCDB0-7D31-49AA-936A-A4600D9DD083 83A59EE0
+[    1.070] Loading driver 9B680FCE-AD6B-4F3A-B60B-F59899003443
+[    1.072] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FFA06340
+[    1.075] Loading driver at 0x000FF9D1000 EntryPoint=0x000FF9D127E DevicePathDxe.efi
+[    1.077] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9DFF98
+[    1.077] ProtectUefiImageCommon - 0xFFA06340
+[    1.077]   - 0x00000000FF9D1000 - 0x000000000000D900
+[    1.078] InstallProtocolInterface: 0379BE4E-D706-437D-B037-EDB82FB772A4 FF9DDAA0
+[    1.079] InstallProtocolInterface: 8B843E20-8132-4852-90CC-551A4E4A7F1C FF9DDA90
+[    1.079] InstallProtocolInterface: 05C99A21-C70F-4AD2-8A5F-35DF3343F51E FF9DDA80
+[    1.080] Loading driver 80CF7257-87AB-47F9-A3FE-D50B76D89541
+[    1.081] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9DF140
+[    1.081] Loading driver at 0x000FF9E0000 EntryPoint=0x000FF9E027E PcdDxe.efi
+[    1.081] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9DF698
+[    1.081] ProtectUefiImageCommon - 0xFF9DF140
+[    1.082]   - 0x00000000FF9E0000 - 0x0000000000006200
+[    1.084] InstallProtocolInterface: 11B34006-D85B-4D0A-A290-D5A571310EF7 FF9E5E38
+[    1.085] InstallProtocolInterface: 13A3F0F6-264A-3EF0-F2E0-DEC512342F34 FF9E5DA8
+[    1.085] InstallProtocolInterface: 5BE40F57-FA68-4610-BBBF-E9C5FCDAD365 FF9E5D90
+[    1.085] InstallProtocolInterface: FD0F4478-0EFD-461D-BA2D-E58C45FD5F5E FF9E5D80
+[    1.087] Loading driver D93CE3D8-A7EB-4730-8C8E-CC466A9ECC3C
+[    1.088] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9EC040
+[    1.090] Loading driver at 0x000FFEC9000 EntryPoint=0x000FFECA03E ReportStatusCodeRouterRuntimeDxe.efi
+[    1.090] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9ECD98
+[    1.090] ProtectUefiImageCommon - 0xFF9EC040
+[    1.091]   - 0x00000000FFEC9000 - 0x000000000000A000
+[    1.096] InstallProtocolInterface: 86212936-0E76-41C8-A03A-2AF2FC1C39E2 FFED1008
+[    1.096] InstallProtocolInterface: D2B2B828-0826-48A7-B3DF-983C006024F0 FFED1018
+[    1.097] Loading driver 6C2004EF-4E0E-4BE4-B14C-340EB4AA5891
+[    1.097] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9EC440
+[    1.098] Loading driver at 0x000FFEC1000 EntryPoint=0x000FFEC203E StatusCodeHandlerRuntimeDxe.efi
+[    1.099] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9EC718
+[    1.099] ProtectUefiImageCommon - 0xFF9EC440
+[    1.099]   - 0x00000000FFEC1000 - 0x0000000000008000
+[    1.102] Loading driver 9A871B00-1C16-4F61-8D2C-93B6654B5AD6
+[    1.103] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9EB0C0
+[    1.103] Loading driver at 0x000FF9CD000 EntryPoint=0x000FF9CD27E FdtClientDxe.efi
+[    1.104] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9EBD18
+[    1.104] ProtectUefiImageCommon - 0xFF9EB0C0
+[    1.104]   - 0x00000000FF9CD000 - 0x0000000000003A00
+[    1.106] InstallProtocolInterface: E11FACA0-4710-4C8E-A7A2-01BAA2591B4C FF9D07C0
+[    1.107] Loading driver BDEA19E2-778F-473C-BF82-5E38D6A27765
+[    1.107] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9EB4C0
+[    1.108] Loading driver at 0x000FF9B9000 EntryPoint=0x000FF9B9334 CpuDxeRiscV64.efi
+[    1.108] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9EAE18
+[    1.109] ProtectUefiImageCommon - 0xFF9EB4C0
+[    1.109]   - 0x00000000FF9B9000 - 0x0000000000009300
+[    1.122]  InitializeCpu: mBootHartId = 0x0.
+[    1.124] RiscVConfigureMmu: SATP mode 10 successfully configured
+[    1.124] InstallProtocolInterface: CCD15FEC-6F73-4EEC-8395-3E69E4B940BF FF9C1D50
+[    1.125] InstallProtocolInterface: 26BACCB1-6F42-11D4-BCE7-0080C73C8881 FF9C1D08
+[    1.125] MemoryProtectionCpuArchProtocolNotify:
+[    1.127] InitializeDxeNxMemoryProtectionPolicy: applying strict permissions to active memory regions
+[    1.137] InitializeDxeNxMemoryProtectionPolicy: applying strict permissions to inactive memory regions
+[    1.137] ProtectUefiImageCommon - 0x83A59F80
+[    1.137]   - 0x0000000083A28000 - 0x000000000004E000
+[    1.138] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.138] ProtectUefiImage failed to create image properties record
+[    1.139] ProtectUefiImageCommon - 0xFFA06340
+[    1.140]   - 0x00000000FF9D1000 - 0x000000000000D900
+[    1.140] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.141] ProtectUefiImage failed to create image properties record
+[    1.141] ProtectUefiImageCommon - 0xFF9DF140
+[    1.141]   - 0x00000000FF9E0000 - 0x0000000000006200
+[    1.142] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.142] ProtectUefiImage failed to create image properties record
+[    1.142] ProtectUefiImageCommon - 0xFF9EC040
+[    1.142]   - 0x00000000FFEC9000 - 0x000000000000A000
+[    1.144] ProtectUefiImageCommon - 0xFF9EC440
+[    1.144]   - 0x00000000FFEC1000 - 0x0000000000008000
+[    1.145] ProtectUefiImageCommon - 0xFF9EB0C0
+[    1.145]   - 0x00000000FF9CD000 - 0x0000000000003A00
+[    1.145] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.145] ProtectUefiImage failed to create image properties record
+[    1.146] ProtectUefiImageCommon - 0xFF9EB4C0
+[    1.146]   - 0x00000000FF9B9000 - 0x0000000000009300
+[    1.146] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.146] ProtectUefiImage failed to create image properties record
+[    1.147] Loading driver E452CABD-5FE1-4D97-8161-E80ED6A409A8
+[    1.148] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9EA3C0
+[    1.150] Loading driver at 0x000FFEB5000 EntryPoint=0x000FFEB603E VirtNorFlashDxe.efi
+[    1.150] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FFE38018
+[    1.150] ProtectUefiImageCommon - 0xFF9EA3C0
+[    1.151]   - 0x00000000FFEB5000 - 0x000000000000C000
+[    1.164] ValidateFvHeader: checking variables
+[    1.167] ValidateFvHeader: end of var list (no startid)
+[    1.167] InstallProtocolInterface: D1A86E3F-0707-4C35-83CD-DC2C29C891A3 0
+[    1.167] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FFFFE3A0
+[    1.167] InstallProtocolInterface: 8F644FA9-E850-4DB1-9CE2-0B44698E8DA4 FFFFE358
+[    1.183] Loading driver 0049858F-8CA7-4CCD-918B-D952CBF32975
+[    1.185] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9C4BC0
+[    1.187] Loading driver at 0x000FF9AB000 EntryPoint=0x000FF9AB27E VirtioFdtDxe.efi
+[    1.190] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9C4A98
+[    1.190] ProtectUefiImageCommon - 0xFF9C4BC0
+[    1.190]   - 0x00000000FF9AB000 - 0x0000000000005E00
+[    1.190] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.191] ProtectUefiImage failed to create image properties record
+[    1.199] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF9C4918
+[    1.202] VirtioMmioInit virtio 0.9.5, id 0
+[    1.204] InstallProtocolInterface: FA920010-6785-4941-B6EC-498C579F160A FF9C4228
+[    1.204] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF9C4518
+[    1.204] VirtioMmioInit virtio 0.9.5, id 0
+[    1.205] InstallProtocolInterface: FA920010-6785-4941-B6EC-498C579F160A FF9C3028
+[    1.206] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF9C3B98
+[    1.206] VirtioMmioInit virtio 0.9.5, id 0
+[    1.207] InstallProtocolInterface: FA920010-6785-4941-B6EC-498C579F160A FF9C3CA8
+[    1.208] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF9C3E18
+[    1.208] VirtioMmioInit virtio 0.9.5, id 0
+[    1.208] InstallProtocolInterface: FA920010-6785-4941-B6EC-498C579F160A FF9C3828
+[    1.209] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF9C3998
+[    1.209] VirtioMmioInit virtio 0.9.5, id 0
+[    1.209] InstallProtocolInterface: FA920010-6785-4941-B6EC-498C579F160A FF9C3628
+[    1.210] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF9C3218
+[    1.210] VirtioMmioInit virtio 0.9.5, id 0
+[    1.210] InstallProtocolInterface: FA920010-6785-4941-B6EC-498C579F160A FF9C3328
+[    1.211] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF9C3498
+[    1.211] VirtioMmioInit virtio 0.9.5, id 0
+[    1.211] InstallProtocolInterface: FA920010-6785-4941-B6EC-498C579F160A FF9B6B28
+[    1.211] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF9B6C18
+[    1.212] VirtioMmioInit virtio 0.9.5, id 0
+[    1.212] InstallProtocolInterface: FA920010-6785-4941-B6EC-498C579F160A FF9B60A8
+[    1.213] Loading driver 63EA1463-FBFA-428A-B97F-E222755852D7
+[    1.214] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9B6840
+[    1.214] Loading driver at 0x000FF9A6000 EntryPoint=0x000FF9A627E HighMemDxe.efi
+[    1.215] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9B6698
+[    1.215] ProtectUefiImageCommon - 0xFF9B6840
+[    1.215]   - 0x00000000FF9A6000 - 0x0000000000004980
+[    1.216] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.216] ProtectUefiImage failed to create image properties record
+[    1.220] Loading driver 00B68C72-1AE5-49EE-AE28-47A307367B93
+[    1.221] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9B1040
+[    1.233] Loading driver at 0x000FF9A2000 EntryPoint=0x000FF9A227E IoMmuAbsentDxe.efi
+[    1.233] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9B6418
+[    1.233] ProtectUefiImageCommon - 0xFF9B1040
+[    1.233]   - 0x00000000FF9A2000 - 0x0000000000003DC0
+[    1.233] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.233] ProtectUefiImage failed to create image properties record
+[    1.235] InstallProtocolInterface: F8775D50-8ABD-4ADF-92AC-853E51F6C8DC 0
+[    1.236] Error: Image at 000FF9A2000 start failed: 00000001
+[    1.241] Loading driver B601F8C4-43B7-4784-95B1-F4226CB40CEE
+[    1.242] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9B1040
+[    1.243] Loading driver at 0x000FFEAD000 EntryPoint=0x000FFEAE03E RuntimeDxe.efi
+[    1.243] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9B1C98
+[    1.243] ProtectUefiImageCommon - 0xFF9B1040
+[    1.243]   - 0x00000000FFEAD000 - 0x0000000000008000
+[    1.246] InstallProtocolInterface: B7DFB4E1-052F-449F-87BE-9818FC91B733 FFEB3008
+[    1.247] Loading driver F80697E9-7FD6-4665-8646-88E33EF71DFC
+[    1.248] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9B1440
+[    1.248] Loading driver at 0x000FF998000 EntryPoint=0x000FF99827E SecurityStubDxe.efi
+[    1.249] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9B5F98
+[    1.249] ProtectUefiImageCommon - 0xFF9B1440
+[    1.249]   - 0x00000000FF998000 - 0x0000000000006600
+[    1.249] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.250] ProtectUefiImage failed to create image properties record
+[    1.252] InstallProtocolInterface: 94AB2F58-1438-4EF1-9152-18941A3A0E68 FF99E248
+[    1.252] InstallProtocolInterface: A46423E3-4617-49F1-B9FF-D1BFA9115839 FF99E250
+[    1.252] InstallProtocolInterface: 15853D7C-3DDF-43E0-A1CB-EBF85B8F872C FF99E258
+[    1.253] Loading driver CBD2E4D5-7068-4FF5-B462-9822B4AD8D60
+[    1.255] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9B5240
+[    1.256] Loading driver at 0x000FFE97000 EntryPoint=0x000FFE9803E VariableRuntimeDxe.efi
+[    1.256] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9B4F98
+[    1.256] ProtectUefiImageCommon - 0xFF9B5240
+[    1.256]   - 0x00000000FFE97000 - 0x0000000000016000
+[    1.269] VarCheckLibRegisterSetVariableCheckHandler - 0xFFEA4936 Success
+[    1.271] Variable driver common space: 0x3FF9C 0x3FF9C 0x3FF9C
+[    1.272] Variable driver will work with auth variable format!
+[    1.273] InstallProtocolInterface: CD3D0A05-9E24-437C-A891-1EE053DB7638 FFEAB060
+[    1.273] InstallProtocolInterface: AF23B340-97B4-4685-8D4F-A3F28169B21D FFEAB008
+[    1.274] VarCheckLibRegisterSetVariableCheckHandler - 0xFFEA39C0 Success
+[    1.275] InstallProtocolInterface: 81D1675C-86F6-48DF-BD95-9A6E4F0925C3 FFEAB020
+[    1.275] InstallProtocolInterface: 1E5668E2-8481-11D4-BCF1-0080C73C8881 0
+[    1.276] Loading driver 4B28E4C7-FF36-4E10-93CF-A82159E777C5
+[    1.276] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9B3040
+[    1.277] Loading driver at 0x000FFE8D000 EntryPoint=0x000FFE8E03E ResetSystemRuntimeDxe.efi
+[    1.278] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9B3E98
+[    1.278] ProtectUefiImageCommon - 0xFF9B3040
+[    1.278]   - 0x00000000FFE8D000 - 0x000000000000A000
+[    1.286] InstallProtocolInterface: 27CFAC88-46CC-11D4-9A38-0090273FC14D 0
+[    1.286] InstallProtocolInterface: 9DA34AE0-EAF9-4BBF-8EC3-FD60226C44BE FFE95060
+[    1.286] InstallProtocolInterface: 695D7835-8D47-4C11-AB22-FA8ACCE7AE7A FFE95038
+[    1.287] InstallProtocolInterface: 2DF6BA0B-7092-440D-BD04-FB091EC3F3C1 FFE95010
+[    1.287] Loading driver 4C6E0267-C77D-410D-8100-1495911A989D
+[    1.288] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9B2040
+[    1.289] Loading driver at 0x000FF992000 EntryPoint=0x000FF99227E MetronomeDxe.efi
+[    1.289] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9B2E18
+[    1.289] ProtectUefiImageCommon - 0xFF9B2040
+[    1.290]   - 0x00000000FF992000 - 0x0000000000005940
+[    1.290] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.290] ProtectUefiImage failed to create image properties record
+[    1.296] InstallProtocolInterface: 26BACCB2-6F42-11D4-BCE7-0080C73C8881 FF997608
+[    1.297] Loading driver 348C4D62-BFBD-4882-9ECE-C80BB1C4783B
+[    1.297] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9B2340
+[    1.298] Loading driver at 0x000FF950000 EntryPoint=0x000FF95027E HiiDatabase.efi
+[    1.299] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9B2918
+[    1.299] ProtectUefiImageCommon - 0xFF9B2340
+[    1.299]   - 0x00000000FF950000 - 0x0000000000020680
+[    1.299] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.300] ProtectUefiImage failed to create image properties record
+[    1.302] InstallProtocolInterface: E9CA4775-8657-47FC-97E7-7ED65A084324 FF96FC30
+[    1.303] InstallProtocolInterface: 0FD96974-23AA-4CDC-B9CB-98D17750322A FF96FCA8
+[    1.304] InstallProtocolInterface: EF9FC172-A1B2-4693-B327-6D32FC416042 FF96FCD0
+[    1.304] InstallProtocolInterface: 587E72D7-CC50-4F79-8209-CA291FC1A10F FF96FD28
+[    1.304] InstallProtocolInterface: 0A8BADD5-03B8-4D19-B128-7B8F0EDAA596 FF96FD58
+[    1.305] InstallProtocolInterface: 31A6406A-6BDF-4E46-B2A2-EBAA89C40920 FF96FC50
+[    1.305] InstallProtocolInterface: 1A1241E6-8F19-41A9-BC0E-E8EF39E06546 FF96FC78
+[    1.305] Loading driver 9A5163E7-5C29-453F-825C-837A46A81E15
+[    1.306] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A51C0
+[    1.307] Loading driver at 0x000FF98D000 EntryPoint=0x000FF98D27E SerialDxe.efi
+[    1.307] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A5698
+[    1.307] ProtectUefiImageCommon - 0xFF9A51C0
+[    1.307]   - 0x00000000FF98D000 - 0x00000000000047C0
+[    1.308] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.308] ProtectUefiImage failed to create image properties record
+[    1.310] InstallProtocolInterface: BB25CF6F-F1D4-11D2-9A0C-0090273FC1FD FF9913C8
+[    1.310] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF991430
+[    1.311] Loading driver 055DDAC6-9142-4013-BF20-FC2E5BC325C9
+[    1.312] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF99F0C0
+[    1.312] Loading driver at 0x000FF981000 EntryPoint=0x000FF98127E CpuTimerDxeRiscV64.efi
+[    1.313] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF99FC18
+[    1.313] ProtectUefiImageCommon - 0xFF99F0C0
+[    1.313]   - 0x00000000FF981000 - 0x0000000000005EC0
+[    1.314] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.314] ProtectUefiImage failed to create image properties record
+[    1.321] TimerDriverSetTimerPeriod(0x0)
+[    1.321] RegisterCpuInterruptHandler: Type:5 Handler: FF981820
+[    1.321] TimerDriverSetTimerPeriod(0x186A0)
+[    1.323] InstallProtocolInterface: 26BACCB3-6F42-11D4-BCE7-0080C73C8881 FF986B48
+[    1.323] TimerDriverRegisterHandler(0x83A3CDD0) called
+[    1.323] Loading driver C10194E7-DEB2-4AF4-9EEE-BFFDE4D7D4C7
+[    1.325] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF99F440
+[    1.325] Loading driver at 0x000FF97B000 EntryPoint=0x000FF97B27E TimestampDxe.efi
+[    1.326] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A4B18
+[    1.326] ProtectUefiImageCommon - 0xFF99F440
+[    1.326]   - 0x00000000FF97B000 - 0x0000000000005BC0
+[    1.326] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.326] ProtectUefiImage failed to create image properties record
+[    1.334] TimerFrequency:0x989680, TimerLibStartTime:0x0, TimerLibEndtime:0xFFFFFFFFFFFFFFFF
+[    1.334] InstallProtocolInterface: AFBFDE41-2E6E-4262-BA65-62B9236E5495 FF980848
+[    1.335] Loading driver 3D2E1F90-8B4C-4A77-9E01-5F6D2C9B44AA
+[    1.335] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A47C0
+[    1.336] Loading driver at 0x000FF975000 EntryPoint=0x000FF97527E BootMarkDxe.efi
+[    1.337] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A4598
+[    1.337] ProtectUefiImageCommon - 0xFF9A47C0
+[    1.337]   - 0x00000000FF975000 - 0x0000000000005880
+[    1.337] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.337] ProtectUefiImage failed to create image properties record
+[    1.343] BOOTMARK,ENTRY,8219001
+[    1.344] InstallProtocolInterface: B0073A11-5EED-4D2A-A53C-1977C0DEBA11 0
+[    1.344] BOOTMARK,READY,8228927
+[    1.344] Loading driver A210F973-229D-4F4D-AA37-9895E6C9EABA
+[    1.345] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A3040
+[    1.346] Loading driver at 0x000FF94B000 EntryPoint=0x000FF94B27E DpcDxe.efi
+[    1.346] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A3F18
+[    1.346] ProtectUefiImageCommon - 0xFF9A3040
+[    1.347]   - 0x00000000FF94B000 - 0x0000000000004840
+[    1.347] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.347] ProtectUefiImage failed to create image properties record
+[    1.349] InstallProtocolInterface: 480F8AE9-0C46-4AA9-BC89-DB9FBA619806 FF94F318
+[    1.350] Loading driver FBC36D76-CF22-2584-DBD8-85FF765BAEF1
+[    1.351] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A3340
+[    1.351] Loading driver at 0x000FF946000 EntryPoint=0x000FF94627E CpuMmio2Dxe.efi
+[    1.351] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A3898
+[    1.352] ProtectUefiImageCommon - 0xFF9A3340
+[    1.352]   - 0x00000000FF946000 - 0x0000000000004540
+[    1.352] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.352] ProtectUefiImage failed to create image properties record
+[    1.354] InstallProtocolInterface: AD61F191-AE5F-4C0E-B9FA-E869D288C64F FF94A208
+[    1.355] Loading driver 11A6EDF6-A9BE-426D-A6CC-B22FE51D9224
+[    1.356] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A2B40
+[    1.356] Loading driver at 0x000FF936000 EntryPoint=0x000FF93627E PciHotPlugInitDxe.efi
+[    1.357] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A2098
+[    1.357] ProtectUefiImageCommon - 0xFF9A2B40
+[    1.357]   - 0x00000000FF936000 - 0x0000000000007680
+[    1.357] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.357] ProtectUefiImage failed to create image properties record
+[    1.359] InstallProtocolInterface: AA0E8BC1-DABC-46B0-A844-37B8169B2BEA FF93D348
+[    1.367] Loading driver FE5CEA76-4F72-49E8-986F-2CD899DFFE5D
+[    1.368] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A21C0
+[    1.369] Loading driver at 0x000FF924000 EntryPoint=0x000FF92427E FaultTolerantWriteDxe.efi
+[    1.369] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A2598
+[    1.369] ProtectUefiImageCommon - 0xFF9A21C0
+[    1.370]   - 0x00000000FF924000 - 0x0000000000008B80
+[    1.370] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.370] ProtectUefiImage failed to create image properties record
+[    1.379] Ftw: FtwWorkSpaceLba - 0x1, WorkBlockSize  - 0x40000, FtwWorkSpaceBase - 0x0
+[    1.379] Ftw: FtwSpareLba     - 0x2, SpareBlockSize - 0x40000
+[    1.379] Ftw: NumberOfWorkBlock - 0x1, FtwWorkBlockLba - 0x1
+[    1.380] Ftw: WorkSpaceLbaInSpare - 0x0, WorkSpaceBaseInSpare - 0x0
+[    1.381] Ftw: Remaining work space size - 3FFE0
+[    1.383] InstallProtocolInterface: 3EBD9E82-2C78-4DE6-9786-8D4BFCB7C881 FF8E3028
+[    1.386] NOTICE - AuthVariableLibInitialize() returns Unsupported!
+[    1.386] Variable driver will continue to work without auth variable support!
+[    1.388] RecordSecureBootPolicyVarData GetVariable SecureBoot Status E
+[    1.388] InstallProtocolInterface: 6441F818-6362-4E44-B570-7DBA31DD2453 0
+[    1.389] Loading driver B336F62D-4135-4A55-AE4E-4971BBF0885D
+[    1.389] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A10C0
+[    1.390] Loading driver at 0x000FFE83000 EntryPoint=0x000FFE8403E RealTimeClock.efi
+[    1.391] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A1998
+[    1.391] ProtectUefiImageCommon - 0xFF9A10C0
+[    1.391]   - 0x00000000FFE83000 - 0x000000000000A000
+[    1.400] InitializeRealTimeClock: using default timezone/daylight settings
+[    1.401] InstallProtocolInterface: 27CFAC87-46CC-11D4-9A38-0090273FC14D 0
+[    1.401] Loading driver F099D67F-71AE-4C36-B2A3-DCEB0EB2B7D8
+[    1.402] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A0040
+[    1.402] Loading driver at 0x000FF941000 EntryPoint=0x000FF94127E WatchdogTimer.efi
+[    1.403] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A0E18
+[    1.403] ProtectUefiImageCommon - 0xFF9A0040
+[    1.403]   - 0x00000000FF941000 - 0x00000000000048C0
+[    1.404] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.404] ProtectUefiImage failed to create image properties record
+[    1.406] InstallProtocolInterface: 665E3FF5-46CC-11D4-9A38-0090273FC14D FF945548
+[    1.406] Loading driver 0253F9FA-129A-4A8D-B12E-7DC2B6376302
+[    1.407] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9A0340
+[    1.408] Loading driver at 0x000FF8C3000 EntryPoint=0x000FF8C327E dpDynamicCommand.efi
+[    1.408] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF9A0818
+[    1.409] InstallProtocolInterface: 6A1EE763-D47A-43B4-AABE-EF1DE2AB56FC FF8D0830
+[    1.409] ProtectUefiImageCommon - 0xFF9A0340
+[    1.409]   - 0x00000000FF8C3000 - 0x000000000000FE00
+[    1.410] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.410] ProtectUefiImage failed to create image properties record
+[    1.417] InstallProtocolInterface: 3C7200E9-005F-4EA4-87DE-A3DFAC8A27C3 FF8D0288
+[    1.417] Loading driver 17D0EF2A-5933-4007-8950-5749169D3DC5
+[    1.418] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF98C7C0
+[    1.419] Loading driver at 0x000FF8B7000 EntryPoint=0x000FF8B727E VariablePolicyDynamicCommand.efi
+[    1.419] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF98C698
+[    1.419] InstallProtocolInterface: 6A1EE763-D47A-43B4-AABE-EF1DE2AB56FC FF8C1530
+[    1.420] ProtectUefiImageCommon - 0xFF98C7C0
+[    1.420]   - 0x00000000FF8B7000 - 0x000000000000BA80
+[    1.420] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.420] ProtectUefiImage failed to create image properties record
+[    1.425] InstallProtocolInterface: 3C7200E9-005F-4EA4-87DE-A3DFAC8A27C3 FF8C10C8
+[    1.425] Loading driver 2F30DA26-F51B-4B6F-85C4-31873C281BCA
+[    1.426] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF988C40
+[    1.427] Loading driver at 0x000FF8AC000 EntryPoint=0x000FF8AC27E LinuxInitrdDynamicShellCommand.efi
+[    1.427] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF988818
+[    1.428] InstallProtocolInterface: 6A1EE763-D47A-43B4-AABE-EF1DE2AB56FC FF8B6030
+[    1.428] ProtectUefiImageCommon - 0xFF988C40
+[    1.428]   - 0x00000000FF8AC000 - 0x000000000000AC00
+[    1.428] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.429] ProtectUefiImage failed to create image properties record
+[    1.433] InstallProtocolInterface: 3C7200E9-005F-4EA4-87DE-A3DFAC8A27C3 FF8B5C88
+[    1.434] Loading driver EBF342FE-B1D3-4EF8-957C-8048606FF671
+[    1.435] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF988340
+[    1.436] Loading driver at 0x000FF872000 EntryPoint=0x000FF87227E SetupBrowser.efi
+[    1.436] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF987E18
+[    1.436] ProtectUefiImageCommon - 0xFF988340
+[    1.436]   - 0x00000000FF872000 - 0x000000000001C040
+[    1.437] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.437] ProtectUefiImage failed to create image properties record
+[    1.439] InstallProtocolInterface: B9D4C360-BCFB-4F9B-9298-53C136982258 FF88D4B8
+[    1.440] InstallProtocolInterface: A770C357-B693-4E6D-A6CF-D21C728E550B FF88D4E8
+[    1.440] InstallProtocolInterface: 1F73B18D-4630-43C1-A1DE-6F80855D7DA4 FF88D4C8
+[    1.441] Loading driver 6D33944A-EC75-4855-A54D-809C75241F6C
+[    1.442] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF972240
+[    1.443] Loading driver at 0x000FF834000 EntryPoint=0x000FF83427E BdsDxe.efi
+[    1.444] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF972818
+[    1.444] ProtectUefiImageCommon - 0xFF972240
+[    1.444]   - 0x00000000FF834000 - 0x000000000001EB40
+[    1.445] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.445] ProtectUefiImage failed to create image properties record
+[    1.451] Found FwCfg @ 0x10100008/0x10100000
+[    1.451] Found FwCfg DMA @ 0x10100010
+[    1.454] InstallProtocolInterface: 665E3FF6-46CC-11D4-9A38-0090273FC14D FF852090
+[    1.455] Loading driver F9D88642-0737-49BC-81B5-6889CD57D9EA
+[    1.456] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF971CC0
+[    1.456] Loading driver at 0x000FF8A2000 EntryPoint=0x000FF8A227E SmbiosDxe.efi
+[    1.457] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF971A18
+[    1.457] ProtectUefiImageCommon - 0xFF971CC0
+[    1.457]   - 0x00000000FF8A2000 - 0x0000000000009440
+[    1.457] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.458] ProtectUefiImage failed to create image properties record
+[    1.463] Found FwCfg @ 0x10100008/0x10100000
+[    1.463] Found FwCfg DMA @ 0x10100010
+[    1.466] DetectSmbiosVersion: SMBIOS 3.x DocRev from QEMU: 0x00
+[    1.466] DetectSmbiosVersion: SMBIOS version from QEMU: 0x0300
+[    1.467] InstallProtocolInterface: 03583FF6-CB36-4940-947E-B9B39F4AFAF7 FF8AB0A8
+[    1.467] Loading driver 9D1DD27F-6D7F-427B-AEC4-B62F6279C2F1
+[    1.468] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF971240
+[    1.469] Loading driver at 0x000FF8DD000 EntryPoint=0x000FF8DD27E PlatformHasAcpiDtDxe.efi
+[    1.469] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF940F18
+[    1.469] ProtectUefiImageCommon - 0xFF971240
+[    1.469]   - 0x00000000FF8DD000 - 0x00000000000059C0
+[    1.470] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.470] ProtectUefiImage failed to create image properties record
+[    1.475] Found FwCfg @ 0x10100008/0x10100000
+[    1.475] Found FwCfg DMA @ 0x10100010
+[    1.477] InstallProtocolInterface: 7EBB920D-1AAF-46D9-B2AF-541E1DCE148B 0
+[    1.478] Loading driver 128FB770-5E79-4176-9E51-9BB268A17DD1
+[    1.479] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF9400C0
+[    1.480] Loading driver at 0x000FF861000 EntryPoint=0x000FF86127E PciHostBridgeDxe.efi
+[    1.480] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF940D98
+[    1.480] ProtectUefiImageCommon - 0xFF9400C0
+[    1.480]   - 0x00000000FF861000 - 0x0000000000010D80
+[    1.481] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.481] ProtectUefiImage failed to create image properties record
+[    1.487] Found FwCfg @ 0x10100008/0x10100000
+[    1.487] Found FwCfg DMA @ 0x10100010
+[    1.501] ProcessPciHost: Config[0x30000000+0x10000000) Bus[0x0..0xFF] Io[0x0+0x10000)@0x3000000 Mem32[0x40000000+0x40000000)@0x0 Mem64[0x400000000+0x400000000)@0x0
+[    1.501] Map MMIO Memory: 0x30000000 - 0x10000000 : 0x00004001
+[    1.503] Map MMIO Memory: 0x03000000 - 0x00010000 : 0x00004001
+[    1.504] Map MMIO Memory: 0x40000000 - 0x40000000 : 0x00004001
+[    1.505] Map MMIO Memory: 0x400000000 - 0x400000000 : 0x00004001
+[    1.508] PciHostBridgeUtilityInitRootBridge: populated root bus 0, with room for 255 subordinate bus(es)
+[    1.511] RootBridge: PciRoot(0x0)
+[    1.511]   Support/Attr: 70001 / 70001
+[    1.511]     DmaAbove4G: Yes
+[    1.511] NoExtConfSpace: No
+[    1.512]      AllocAttr: 3 (CombineMemPMem Mem64Decode)
+[    1.512]            Bus: 0 - FF Translation=0
+[    1.512]             Io: 0 - FFFF Translation=0
+[    1.512]            Mem: 40000000 - 7FFFFFFF Translation=0
+[    1.512]     MemAbove4G: 400000000 - 7FFFFFFFF Translation=0
+[    1.513]           PMem: FFFFFFFFFFFFFFFF - 0 Translation=0
+[    1.513]    PMemAbove4G: FFFFFFFFFFFFFFFF - 0 Translation=0
+[    1.516] InstallProtocolInterface: CF8034BE-6768-4D8B-B739-7CCE683A9FBE FF93E040
+[    1.517] InstallProtocolInterface: BB465AEA-5165-4FDF-B4B0-FD3A1D4CC6D8 FF93E080
+[    1.517] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF93EF98
+[    1.518] InstallProtocolInterface: 2F707EBB-4A1A-11D4-9A38-0090273FC14D FF93ED70
+[    1.519] Loading driver DCE1B094-7DC6-45D0-9FDD-D7FC3CC3E4EF
+[    1.520] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF92D040
+[    1.521] Loading driver at 0x000FF8D5000 EntryPoint=0x000FF8D527E QemuRamfbDxe.efi
+[    1.521] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF93E518
+[    1.522] ProtectUefiImageCommon - 0xFF92D040
+[    1.522]   - 0x00000000FF8D5000 - 0x0000000000007B00
+[    1.522] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.522] ProtectUefiImage failed to create image properties record
+[    1.528] Found FwCfg @ 0x10100008/0x10100000
+[    1.528] Found FwCfg DMA @ 0x10100010
+[    1.530] Error: Image at 000FF8D5000 start failed: Not Found
+[    1.538] Loading driver F74D20EE-37E7-48FC-97F7-9B1047749C69
+[    1.539] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF92D040
+[    1.540] Loading driver at 0x000FF899000 EntryPoint=0x000FF89927E LogoDxe.efi
+[    1.540] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF92DD18
+[    1.541] InstallProtocolInterface: 6A1EE763-D47A-43B4-AABE-EF1DE2AB56FC FF89EC70
+[    1.541] ProtectUefiImageCommon - 0xFF92D040
+[    1.541]   - 0x00000000FF899000 - 0x0000000000008C80
+[    1.541] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.542] ProtectUefiImage failed to create image properties record
+[    1.545] InstallProtocolInterface: 53CD299F-2BC1-40C0-8C07-23F64FDB30E0 FF89EA08
+[    1.550] Loading driver 42857F0A-13F2-4B21-8A23-53D3F714B840
+[    1.551] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF932040
+[    1.552] Loading driver at 0x000FFE7B000 EntryPoint=0x000FFE7C03E CapsuleRuntimeDxe.efi
+[    1.552] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF932E18
+[    1.552] ProtectUefiImageCommon - 0xFF932040
+[    1.552]   - 0x00000000FFE7B000 - 0x0000000000008000
+[    1.556] InstallProtocolInterface: 5053697E-2CBC-4819-90D9-0580DEEE5754 0
+[    1.556] Loading driver AD608272-D07F-4964-801E-7BD3B7888652
+[    1.557] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF932540
+[    1.558] Loading driver at 0x000FFE73000 EntryPoint=0x000FFE7403E MonotonicCounterRuntimeDxe.efi
+[    1.558] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF931E18
+[    1.559] ProtectUefiImageCommon - 0xFF932540
+[    1.559]   - 0x00000000FFE73000 - 0x0000000000008000
+[    1.568] InstallProtocolInterface: 1DA97072-BDDC-4B30-99F1-72A0B56FFF2A 0
+[    1.570] Loading driver E660EA85-058E-4B55-A54B-F02F83A24707
+[    1.571] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF931240
+[    1.572] Loading driver at 0x000FF806000 EntryPoint=0x000FF80627E DisplayEngine.efi
+[    1.573] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF930018
+[    1.573] ProtectUefiImageCommon - 0xFF931240
+[    1.573]   - 0x00000000FF806000 - 0x0000000000016B80
+[    1.574] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.574] ProtectUefiImage failed to create image properties record
+[    1.585] InstallProtocolInterface: 9BBE29E9-FDA1-41EC-AD52-452213742D2E FF81BBD0
+[    1.586] InstallProtocolInterface: 4311EDC0-6054-46D4-9E40-893EA952FCCC FF81BBE8
+[    1.603] Loading driver EBF8ED7C-0DD1-4787-84F1-F48D537DCACF
+[    1.604] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF8DB240
+[    1.605] Loading driver at 0x000FF857000 EntryPoint=0x000FF85727E DriverHealthManagerDxe.efi
+[    1.606] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF8DB518
+[    1.606] ProtectUefiImageCommon - 0xFF8DB240
+[    1.606]   - 0x00000000FF857000 - 0x0000000000009540
+[    1.607] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.607] ProtectUefiImage failed to create image properties record
+[    1.612] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF860040
+[    1.613] InstallProtocolInterface: 330D4706-F2A0-4E4F-A369-B66FA8D54385 FF860068
+[    1.616] Loading driver 4110465D-5FF3-4F4B-B580-24ED0D06747A
+[    1.617] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF8D7340
+[    1.617] Loading driver at 0x000FF82D000 EntryPoint=0x000FF82D27E SmbiosPlatformDxe.efi
+[    1.618] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF8D8098
+[    1.619] ProtectUefiImageCommon - 0xFF8D7340
+[    1.619]   - 0x00000000FF82D000 - 0x0000000000006AC0
+[    1.620] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.620] ProtectUefiImage failed to create image properties record
+[    1.626] Found FwCfg @ 0x10100008/0x10100000
+[    1.626] Found FwCfg DMA @ 0x10100010
+[    1.630] SmbiosAdd: Smbios type 1 with size 0x3B is added to 64-bit table
+[    1.634] SmbiosCreateTable: Initialize 64-bit entry point structure
+[    1.635] SmbiosCreate64BitTable() re-allocate SMBIOS 64-bit table
+[    1.636] SmbiosAdd: Smbios type 3 with size 0x21 is added to 64-bit table
+[    1.637] SmbiosAdd: Smbios type 4 with size 0x41 is added to 64-bit table
+[    1.637] SmbiosAdd: Smbios type 16 with size 0x19 is added to 64-bit table
+[    1.638] SmbiosAdd: Smbios type 17 with size 0x35 is added to 64-bit table
+[    1.638] SmbiosAdd: Smbios type 19 with size 0x21 is added to 64-bit table
+[    1.638] SmbiosAdd: Smbios type 32 with size 0xD is added to 64-bit table
+[    1.639] FirmwareVendor:            "EDK II" (6 chars)
+[    1.639] FirmwareVersionString:     "2.7" (3 chars)
+[    1.640] FirmwareReleaseDateString: "02/02/2022" (10 chars)
+[    1.641] SmbiosAdd: Smbios type 0 with size 0x31 is added to 64-bit table
+[    1.642] Loading driver D9DCC5DF-4007-435E-9098-8970935504B2
+[    1.643] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF8D62C0
+[    1.644] Loading driver at 0x000FF823000 EntryPoint=0x000FF82327E PlatformDxe.efi
+[    1.644] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF8D8218
+[    1.644] ProtectUefiImageCommon - 0xFF8D62C0
+[    1.645]   - 0x00000000FF823000 - 0x00000000000091C0
+[    1.645] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.645] ProtectUefiImage failed to create image properties record
+[    1.649] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF82BD70
+[    1.650] InstallProtocolInterface: 330D4706-F2A0-4E4F-A369-B66FA8D54385 FF82BEB0
+[    1.652] Loading driver 28A03FF4-12B3-4305-A417-BB1A4F94081E
+[    1.655] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF8D4BC0
+[    1.655] Loading driver at 0x000FF7E8000 EntryPoint=0x000FF7E827E RamDiskDxe.efi
+[    1.656] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF8D5698
+[    1.656] ProtectUefiImageCommon - 0xFF8D4BC0
+[    1.656]   - 0x00000000FF7E8000 - 0x000000000000E240
+[    1.656] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.657] ProtectUefiImage failed to create image properties record
+[    1.659] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF8D5398
+[    1.660] InstallProtocolInterface: 330D4706-F2A0-4E4F-A369-B66FA8D54385 FF7F5498
+[    1.662] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF7F5158
+[    1.663] InstallProtocolInterface: 330D4706-F2A0-4E4F-A369-B66FA8D54385 FF897F30
+[    1.663] InstallProtocolInterface: AB38A0DF-6873-44A9-87E6-D4EB56148449 FF7F5148
+[    1.664] InstallProtocolInterface: 28A03FF4-12B3-4305-A417-BB1A4F94081E FF897F18
+[    1.667] Loading driver 51CCF399-4FDF-4E55-A45B-E123F84D456A
+[    1.668] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF8980C0
+[    1.668] Loading driver at 0x000FF7FE000 EntryPoint=0x000FF7FE27E ConPlatformDxe.efi
+[    1.669] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF898398
+[    1.669] ProtectUefiImageCommon - 0xFF8980C0
+[    1.669]   - 0x00000000FF7FE000 - 0x0000000000007480
+[    1.669] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.670] ProtectUefiImage failed to create image properties record
+[    1.674] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF805078
+[    1.674] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF8050E0
+[    1.674] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF8050C8
+[    1.675] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF805048
+[    1.675] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF8050E0
+[    1.676] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF8050C8
+[    1.678] Loading driver 408EDCEC-CF6D-477C-A5A8-B4844E3DE281
+[    1.679] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF896840
+[    1.679] Loading driver at 0x000FF7D2000 EntryPoint=0x000FF7D227E ConSplitterDxe.efi
+[    1.680] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF896718
+[    1.681] ProtectUefiImageCommon - 0xFF896840
+[    1.681]   - 0x00000000FF7D2000 - 0x000000000000A080
+[    1.681] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.682] ProtectUefiImage failed to create image properties record
+[    1.684] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7DB788
+[    1.685] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7DBCB8
+[    1.685] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7DBCA0
+[    1.686] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7DB6F8
+[    1.686] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7DBC88
+[    1.687] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7DBC70
+[    1.687] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7DB6C8
+[    1.688] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7DBC58
+[    1.688] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7DBC40
+[    1.689] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7DB758
+[    1.690] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7DBC28
+[    1.690] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7DBC10
+[    1.691] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7DB728
+[    1.691] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7DBBF8
+[    1.692] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7DBBE0
+[    1.694] InstallProtocolInterface: 387477C1-69C7-11D2-8E39-00A0C969723B FF7DB9A8
+[    1.694] InstallProtocolInterface: DD9E7534-7762-4698-8C14-F58517A625AA FF7DB9D8
+[    1.695] InstallProtocolInterface: 31878C87-0B75-11D5-9A4F-0090273FC14D FF7DBA48
+[    1.695] InstallProtocolInterface: 8D59D32B-C655-4AE9-9B15-F25904992A43 FF7DBAA0
+[    1.696] InstallProtocolInterface: 387477C2-69C7-11D2-8E39-00A0C969723B FF7DB8A8
+[    1.697] InstallProtocolInterface: 387477C2-69C7-11D2-8E39-00A0C969723B FF7DB7C8
+[    1.701] Loading driver CCCB0C28-4B24-11D5-9A5A-0090273FC14D
+[    1.702] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF892BC0
+[    1.703] Loading driver at 0x000FF7C9000 EntryPoint=0x000FF7C927E GraphicsConsoleDxe.efi
+[    1.704] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF892A98
+[    1.704] ProtectUefiImageCommon - 0xFF892BC0
+[    1.704]   - 0x00000000FF7C9000 - 0x00000000000087C0
+[    1.705] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.705] ProtectUefiImage failed to create image properties record
+[    1.710] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7CFD08
+[    1.710] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7CFF60
+[    1.711] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7CFF48
+[    1.712] Loading driver 9E863906-A40F-4875-977F-5B93FF237FC6
+[    1.713] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF891040
+[    1.713] Loading driver at 0x000FF7B1000 EntryPoint=0x000FF7B127E TerminalDxe.efi
+[    1.714] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF891F18
+[    1.715] ProtectUefiImageCommon - 0xFF891040
+[    1.715]   - 0x00000000FF7B1000 - 0x000000000000BA00
+[    1.715] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.716] ProtectUefiImage failed to create image properties record
+[    1.718] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7BC250
+[    1.719] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7BC2B8
+[    1.719] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7BC2A0
+[    1.720] Loading driver 6B38F7B4-AD98-40E9-9093-ACA2B5A253C4
+[    1.721] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF8913C0
+[    1.722] Loading driver at 0x000FF7C1000 EntryPoint=0x000FF7C127E DiskIoDxe.efi
+[    1.723] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF891698
+[    1.723] ProtectUefiImageCommon - 0xFF8913C0
+[    1.723]   - 0x00000000FF7C1000 - 0x0000000000007640
+[    1.724] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.724] ProtectUefiImage failed to create image properties record
+[    1.727] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7C8290
+[    1.727] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7C82F8
+[    1.728] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7C82E0
+[    1.729] Loading driver 1FA1F39E-FEFF-4AAE-BD7B-38A070A3B609
+[    1.730] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF88FC40
+[    1.730] Loading driver at 0x000FF7A7000 EntryPoint=0x000FF7A727E PartitionDxe.efi
+[    1.731] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF88FB18
+[    1.732] ProtectUefiImageCommon - 0xFF88FC40
+[    1.732]   - 0x00000000FF7A7000 - 0x0000000000009AC0
+[    1.732] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.733] ProtectUefiImage failed to create image properties record
+[    1.735] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7B06A8
+[    1.735] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7B0710
+[    1.736] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7B06F8
+[    1.737] Loading driver 961578FE-B6B7-44C3-AF35-6BC705CD2B1F
+[    1.738] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF88F240
+[    1.739] Loading driver at 0x000FF78B000 EntryPoint=0x000FF78B27E Fat.efi
+[    1.740] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF88F598
+[    1.740] ProtectUefiImageCommon - 0xFF88F240
+[    1.740]   - 0x00000000FF78B000 - 0x000000000000D4C0
+[    1.741] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.741] ProtectUefiImage failed to create image properties record
+[    1.744] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF798048
+[    1.744] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7980D0
+[    1.745] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7980B8
+[    1.746] Loading driver CD3BAFB6-50FB-4FE8-8E4E-AB74D2C1A600
+[    1.747] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF856840
+[    1.747] Loading driver at 0x000FF7F9000 EntryPoint=0x000FF7F927E EnglishDxe.efi
+[    1.748] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF856798
+[    1.748] ProtectUefiImageCommon - 0xFF856840
+[    1.749]   - 0x00000000FF7F9000 - 0x0000000000004580
+[    1.749] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.750] ProtectUefiImage failed to create image properties record
+[    1.752] InstallProtocolInterface: A4C751FC-23AE-4C3E-92E9-4964CF63F349 FF7FCF08
+[    1.753] Loading driver 905F13B0-8F91-4B0A-BD76-E1E78F9422E4
+[    1.754] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF855040
+[    1.755] Loading driver at 0x000FF79D000 EntryPoint=0x000FF79D27E UdfDxe.efi
+[    1.756] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF855D18
+[    1.756] ProtectUefiImageCommon - 0xFF855040
+[    1.756]   - 0x00000000FF79D000 - 0x0000000000009180
+[    1.757] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.757] ProtectUefiImage failed to create image properties record
+[    1.759] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7A5D58
+[    1.760] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7A5DC0
+[    1.760] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7A5DA8
+[    1.761] Loading driver 7BD9DDF7-8B83-488E-AEC9-24C78610289C
+[    1.762] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF855340
+[    1.763] Loading driver at 0x000FF773000 EntryPoint=0x000FF77327E VirtioFsDxe.efi
+[    1.764] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF855918
+[    1.764] ProtectUefiImageCommon - 0xFF855340
+[    1.764]   - 0x00000000FF773000 - 0x000000000000B740
+[    1.765] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.765] ProtectUefiImage failed to create image properties record
+[    1.767] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF77E420
+[    1.768] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF77E408
+[    1.769] Loading driver 11D92DFB-3CA9-4F93-BA2E-4780ED3E03B5
+[    1.770] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF822BC0
+[    1.771] Loading driver at 0x000FF784000 EntryPoint=0x000FF78427E VirtioBlkDxe.efi
+[    1.772] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF822B18
+[    1.772] ProtectUefiImageCommon - 0xFF822BC0
+[    1.772]   - 0x00000000FF784000 - 0x00000000000060C0
+[    1.773] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.773] ProtectUefiImage failed to create image properties record
+[    1.775] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF789D98
+[    1.776] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF789D60
+[    1.776] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF789D48
+[    1.778] Loading driver A92CDB4B-82F1-4E0B-A516-8A655D371524
+[    1.779] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF822340
+[    1.779] Loading driver at 0x000FF76A000 EntryPoint=0x000FF76A27E VirtioNetDxe.efi
+[    1.780] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF822818
+[    1.781] ProtectUefiImageCommon - 0xFF822340
+[    1.781]   - 0x00000000FF76A000 - 0x0000000000008840
+[    1.782] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.782] ProtectUefiImage failed to create image properties record
+[    1.784] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7724F8
+[    1.785] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7724A0
+[    1.785] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF772488
+[    1.787] Loading driver FAB5D4F4-83C0-4AAF-8480-442D11DF6CEA
+[    1.788] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF821140
+[    1.788] Loading driver at 0x000FF763000 EntryPoint=0x000FF76327E VirtioScsiDxe.efi
+[    1.789] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF821E98
+[    1.790] ProtectUefiImageCommon - 0xFF821140
+[    1.790]   - 0x00000000FF763000 - 0x0000000000006500
+[    1.790] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.791] ProtectUefiImage failed to create image properties record
+[    1.793] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF769198
+[    1.793] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF769160
+[    1.794] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF769148
+[    1.795] Loading driver 58E26F0D-CBAC-4BBA-B70F-18221415665A
+[    1.796] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF8215C0
+[    1.797] Loading driver at 0x000FF75D000 EntryPoint=0x000FF75D27E VirtioRngDxe.efi
+[    1.798] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF821918
+[    1.798] ProtectUefiImageCommon - 0xFF8215C0
+[    1.798]   - 0x00000000FF75D000 - 0x0000000000005B00
+[    1.799] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.799] ProtectUefiImage failed to create image properties record
+[    1.802] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7627A8
+[    1.802] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF762770
+[    1.803] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF762758
+[    1.804] Loading driver 63E3BDCF-2AC7-4AC0-9B92-03A7541422FF
+[    1.805] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF8200C0
+[    1.806] Loading driver at 0x000FF755000 EntryPoint=0x000FF75527E Hash2DxeCrypto.efi
+[    1.807] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF820318
+[    1.807] ProtectUefiImageCommon - 0xFF8200C0
+[    1.807]   - 0x00000000FF755000 - 0x0000000000008000
+[    1.808] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.808] ProtectUefiImage failed to create image properties record
+[    1.814] InstallProtocolInterface: DA836F8D-217F-4CA0-99C2-1CA4E16077EA FF821A28
+[    1.815] Loading driver 0167CCC4-D0F7-4F21-A3EF-9E64B7CDCE8B
+[    1.816] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF81F040
+[    1.817] Loading driver at 0x000FF74E000 EntryPoint=0x000FF74E27E ScsiBus.efi
+[    1.818] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF81FD18
+[    1.818] ProtectUefiImageCommon - 0xFF81F040
+[    1.818]   - 0x00000000FF74E000 - 0x0000000000006D00
+[    1.819] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.819] ProtectUefiImage failed to create image properties record
+[    1.837] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF754948
+[    1.838] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7549B0
+[    1.838] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF754998
+[    1.840] Loading driver 0A66E322-3740-4CCE-AD62-BD172CECCA35
+[    1.841] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF81F340
+[    1.842] Loading driver at 0x000FF732000 EntryPoint=0x000FF73227E ScsiDisk.efi
+[    1.843] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF81F918
+[    1.844] ProtectUefiImageCommon - 0xFF81F340
+[    1.844]   - 0x00000000FF732000 - 0x000000000000D800
+[    1.844] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.845] ProtectUefiImage failed to create image properties record
+[    1.847] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF73F478
+[    1.848] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF73F4E0
+[    1.848] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF73F4C8
+[    1.850] Loading driver 820C59BB-274C-43B2-83EA-DAC673035A59
+[    1.851] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF81ECC0
+[    1.851] Loading driver at 0x000FF747000 EntryPoint=0x000FF74727E SataController.efi
+[    1.853] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF81EB18
+[    1.853] ProtectUefiImageCommon - 0xFF81ECC0
+[    1.853]   - 0x00000000FF747000 - 0x0000000000006180
+[    1.854] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.854] ProtectUefiImage failed to create image properties record
+[    1.856] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF74CDC8
+[    1.857] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF74CE50
+[    1.857] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF74CE38
+[    1.859] Loading driver 19DF145A-B1D4-453F-8507-38816676D7F6
+[    1.860] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF81E340
+[    1.861] Loading driver at 0x000FF727000 EntryPoint=0x000FF72727E AtaBusDxe.efi
+[    1.862] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF81E698
+[    1.862] ProtectUefiImageCommon - 0xFF81E340
+[    1.862]   - 0x00000000FF727000 - 0x000000000000A900
+[    1.863] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.863] ProtectUefiImage failed to create image properties record
+[    1.869] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF7314A8
+[    1.869] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF731518
+[    1.870] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF731500
+[    1.871] Loading driver 5E523CB4-D397-4986-87BD-A6DD8B22F455
+[    1.872] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF81D0C0
+[    1.873] Loading driver at 0x000FF705000 EntryPoint=0x000FF70527E AtaAtapiPassThruDxe.efi
+[    1.874] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF81DD98
+[    1.874] ProtectUefiImageCommon - 0xFF81D0C0
+[    1.875]   - 0x00000000FF705000 - 0x00000000000100C0
+[    1.875] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.875] ProtectUefiImage failed to create image properties record
+[    1.882] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF714C08
+[    1.882] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF714C50
+[    1.882] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF714C38
+[    1.884] Loading driver 5BE3BDF4-53CF-46A3-A6A9-73C34A6E5EE3
+[    1.885] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7F8040
+[    1.885] Loading driver at 0x000FF6F6000 EntryPoint=0x000FF6F627E NvmExpressDxe.efi
+[    1.886] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF81D718
+[    1.886] ProtectUefiImageCommon - 0xFF7F8040
+[    1.887]   - 0x00000000FF6F6000 - 0x000000000000E500
+[    1.887] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.887] ProtectUefiImage failed to create image properties record
+[    1.890] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF704020
+[    1.890] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7040D8
+[    1.890] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7040C0
+[    1.891] InstallProtocolInterface: 5C198761-16A8-4E69-972C-89D67954F81D FF704018
+[    1.892] Loading driver B8E62775-BB0A-43F0-A843-5BE8B14F8CCD
+[    1.893] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7F8340
+[    1.894] Loading driver at 0x000FF741000 EntryPoint=0x000FF74127E BootGraphicsResourceTableDxe.efi
+[    1.895] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7F8918
+[    1.895] ProtectUefiImageCommon - 0xFF7F8340
+[    1.895]   - 0x00000000FF741000 - 0x00000000000055C0
+[    1.895] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.895] ProtectUefiImage failed to create image properties record
+[    1.898] InstallProtocolInterface: CDEA2BD3-FC25-4C1C-B97C-B31186064990 FF746210
+[    1.899] InstallProtocolInterface: 4B5DC1DF-1EAA-48B2-A7E9-EAC489A00B5C FF746200
+[    1.900] Loading driver 79ECD602-F3B0-4780-9EED-D744229428E3
+[    1.902] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7F70C0
+[    1.903] Loading driver at 0x000FF686000 EntryPoint=0x000FF68627E HardwareErrorSourceTableDxe.efi
+[    1.904] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7F7E18
+[    1.904] ProtectUefiImageCommon - 0xFF7F70C0
+[    1.904]   - 0x00000000FF686000 - 0x00000000000370C0
+[    1.904] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.905] ProtectUefiImage failed to create image properties record
+[    1.907] Loading driver 93B80004-9FB3-11D4-9A3A-0090273FC14D
+[    1.909] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7F7440
+[    1.909] Loading driver at 0x000FF6C8000 EntryPoint=0x000FF6C827E PciBusDxe.efi
+[    1.910] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7F7898
+[    1.911] ProtectUefiImageCommon - 0xFF7F7440
+[    1.911]   - 0x00000000FF6C8000 - 0x0000000000016500
+[    1.911] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.911] ProtectUefiImage failed to create image properties record
+[    1.914] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF6DDEA0
+[    1.914] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF6DDF08
+[    1.914] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF6DDEF0
+[    1.915] InstallProtocolInterface: 19CB87AB-2CB9-4665-8360-DDCF6054F79D FF6DDE88
+[    1.917] Loading driver 83DD3B39-7CAF-4FAC-A542-E050B767E3A7
+[    1.918] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E7140
+[    1.918] Loading driver at 0x000FF721000 EntryPoint=0x000FF72127E VirtioPciDeviceDxe.efi
+[    1.919] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E7718
+[    1.920] ProtectUefiImageCommon - 0xFF7E7140
+[    1.920]   - 0x00000000FF721000 - 0x0000000000005B00
+[    1.920] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.920] ProtectUefiImage failed to create image properties record
+[    1.922] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF726718
+[    1.923] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7266E0
+[    1.923] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7266C8
+[    1.924] Loading driver 0170F60C-1D40-4651-956D-F0BD9879D527
+[    1.925] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E6BC0
+[    1.926] Loading driver at 0x000FF719000 EntryPoint=0x000FF71927E Virtio10.efi
+[    1.927] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E6B18
+[    1.927] ProtectUefiImageCommon - 0xFF7E6BC0
+[    1.927]   - 0x00000000FF719000 - 0x0000000000007C00
+[    1.928] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.928] ProtectUefiImage failed to create image properties record
+[    1.930] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF720818
+[    1.931] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF7207E0
+[    1.931] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF7207C8
+[    1.932] Loading driver E3752948-B9A1-4770-90C4-DF41C38986BE
+[    1.933] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E6340
+[    1.934] Loading driver at 0x000FF6E2000 EntryPoint=0x000FF6E227E QemuVideoDxe.efi
+[    1.935] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E6818
+[    1.935] ProtectUefiImageCommon - 0xFF7E6340
+[    1.935]   - 0x00000000FF6E2000 - 0x0000000000009F40
+[    1.936] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.936] ProtectUefiImage failed to create image properties record
+[    1.941] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF6EB9E0
+[    1.942] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF6EBBC8
+[    1.942] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF6EBBB0
+[    1.943] Loading driver D6099B94-CD97-4CC5-8714-7F6312701A8A
+[    1.944] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E5940
+[    1.945] Loading driver at 0x000FF6BF000 EntryPoint=0x000FF6BF27E VirtioGpuDxe.efi
+[    1.946] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E5818
+[    1.946] ProtectUefiImageCommon - 0xFF7E5940
+[    1.946]   - 0x00000000FF6BF000 - 0x0000000000008AC0
+[    1.947] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.947] ProtectUefiImage failed to create image properties record
+[    1.949] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF6C7708
+[    1.949] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF6C7738
+[    1.950] Loading driver 2FB92EFA-2EE0-4BAE-9EB6-7464125E1EF7
+[    1.952] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E55C0
+[    1.952] Loading driver at 0x000FF670000 EntryPoint=0x000FF67027E UhciDxe.efi
+[    1.953] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E5D18
+[    1.954] ProtectUefiImageCommon - 0xFF7E55C0
+[    1.954]   - 0x00000000FF670000 - 0x000000000000A5C0
+[    1.954] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.954] ProtectUefiImage failed to create image properties record
+[    1.956] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF67A1C8
+[    1.957] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF67A230
+[    1.957] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF67A218
+[    1.958] Loading driver BDFE430E-8F2A-4DB0-9991-6F856594777E
+[    1.959] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E4240
+[    1.960] Loading driver at 0x000FF656000 EntryPoint=0x000FF65627E EhciDxe.efi
+[    1.961] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E4918
+[    1.961] ProtectUefiImageCommon - 0xFF7E4240
+[    1.961]   - 0x00000000FF656000 - 0x000000000000C780
+[    1.962] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.962] ProtectUefiImage failed to create image properties record
+[    1.964] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF662348
+[    1.964] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF6623E0
+[    1.965] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF6623C8
+[    1.966] Loading driver B7F50E91-A759-412C-ADE4-DCD03E7F7C28
+[    1.967] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E3040
+[    1.968] Loading driver at 0x000FF630000 EntryPoint=0x000FF63027E XhciDxe.efi
+[    1.969] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E3F18
+[    1.969] ProtectUefiImageCommon - 0xFF7E3040
+[    1.969]   - 0x00000000FF630000 - 0x0000000000012AC0
+[    1.970] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.970] ProtectUefiImage failed to create image properties record
+[    1.975] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF642538
+[    1.976] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF642668
+[    1.976] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF642650
+[    1.977] Loading driver 240612B7-A063-11D4-9A3A-0090273FC14D
+[    1.979] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E3740
+[    1.980] Loading driver at 0x000FF622000 EntryPoint=0x000FF62227E UsbBusDxe.efi
+[    1.981] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E3618
+[    1.982] ProtectUefiImageCommon - 0xFF7E3740
+[    1.982]   - 0x00000000FF622000 - 0x000000000000D480
+[    1.982] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.983] ProtectUefiImage failed to create image properties record
+[    1.986] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF62EF48
+[    1.986] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF62F0D8
+[    1.986] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF62F0C0
+[    1.988] Loading driver 2D2E62CF-9ECF-43B7-8219-94E7FC713DFE
+[    1.989] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E2140
+[    1.989] Loading driver at 0x000FF67C000 EntryPoint=0x000FF67C27E UsbKbDxe.efi
+[    1.991] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E2B98
+[    1.991] ProtectUefiImageCommon - 0xFF7E2140
+[    1.991]   - 0x00000000FF67C000 - 0x0000000000009D80
+[    1.991] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    1.991] ProtectUefiImage failed to create image properties record
+[    1.994] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF685148
+[    1.994] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF685938
+[    1.995] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF685920
+[    1.996] Loading driver 9FB4B4A7-42C0-4BCD-8540-9BCC6711F83E
+[    1.997] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF7E2640
+[    1.998] Loading driver at 0x000FF667000 EntryPoint=0x000FF66727E UsbMassStorageDxe.efi
+[    1.999] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7E2998
+[    2.000] ProtectUefiImageCommon - 0xFF7E2640
+[    2.000]   - 0x00000000FF667000 - 0x0000000000008740
+[    2.000] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    2.000] ProtectUefiImage failed to create image properties record
+[    2.003] InstallProtocolInterface: 18A031AB-B443-4D1A-A5C0-0C09261E9F71 FF66F288
+[    2.003] InstallProtocolInterface: 107A772C-D5E1-11D4-9A46-0090273FC14D FF66F3C8
+[    2.003] InstallProtocolInterface: 6A7A5CFF-E8D9-4F70-BADA-75AB3025CE14 FF66F3B0
+[    2.006] Driver A487A478-51EF-48AA-8794-7BEE2A0562F1 was discovered but not loaded!!
+[    2.007] Driver 19618BCE-55AE-09C6-37E9-4CE04084C7A1 was discovered but not loaded!!
+[    2.007] Driver E4F61863-FE2C-4B56-A8F4-08519BC439DF was discovered but not loaded!!
+[    2.007] Driver 025BBFC7-E6A9-4B8B-82AD-6815A1AEAF4A was discovered but not loaded!!
+[    2.008] Driver 529D3F93-E8E9-4E73-B1E1-BDF6A9D50113 was discovered but not loaded!!
+[    2.008] Driver 94734718-0BBC-47FB-96A5-EE7A5AE6A2AD was discovered but not loaded!!
+[    2.008] Driver 9FB1A1F3-3B71-4324-B39A-745CBB015FFF was discovered but not loaded!!
+[    2.008] Driver 6D6963AB-906D-4A65-A7CA-BD40E5D6AF2B was discovered but not loaded!!
+[    2.009] Driver DC3641B8-2FA8-4ED3-BC1F-F9962A03454B was discovered but not loaded!!
+[    2.009] Driver 1A7E4468-2F55-4A56-903C-01265EB7622B was discovered but not loaded!!
+[    2.009] Driver B95E9FDA-26DE-48D2-8807-1F9107AC5E3A was discovered but not loaded!!
+[    2.009] Driver 9622E42C-8E38-4A08-9E8F-54F784652F6B was discovered but not loaded!!
+[    2.010] Driver 17985E6F-E778-4D94-AEFA-C5DD2B77E186 was discovered but not loaded!!
+[    2.010] [Bds] Entry...
+[    2.072] [BdsDxe] Locate Variable Policy protocol - Success
+[    2.079] Variable Driver Auto Update Lang, Lang:eng, PlatformLang:en Status: Success
+[    2.088] DXE - Total Runtime Image Count: 0x9
+[    2.088] DXE - Dump Runtime Image Records:
+[    2.088] MonotonicCounterRuntimeDxe.efi: 0xFFE73000 - 0xFFE7B000
+[    2.088]   Code Section: 0xFFE74000 - 0xFFE79000
+[    2.089] CapsuleRuntimeDxe.efi: 0xFFE7B000 - 0xFFE83000
+[    2.089]   Code Section: 0xFFE7C000 - 0xFFE81000
+[    2.089] RealTimeClock.efi: 0xFFE83000 - 0xFFE8D000
+[    2.089]   Code Section: 0xFFE84000 - 0xFFE8B000
+[    2.089] ResetSystemRuntimeDxe.efi: 0xFFE8D000 - 0xFFE97000
+[    2.089]   Code Section: 0xFFE8E000 - 0xFFE95000
+[    2.089] VariableRuntimeDxe.efi: 0xFFE97000 - 0xFFEAD000
+[    2.090]   Code Section: 0xFFE98000 - 0xFFEAB000
+[    2.090] RuntimeDxe.efi: 0xFFEAD000 - 0xFFEB5000
+[    2.090]   Code Section: 0xFFEAE000 - 0xFFEB3000
+[    2.090] VirtNorFlashDxe.efi: 0xFFEB5000 - 0xFFEC1000
+[    2.090]   Code Section: 0xFFEB6000 - 0xFFEBF000
+[    2.090] StatusCodeHandlerRuntimeDxe.efi: 0xFFEC1000 - 0xFFEC9000
+[    2.090]   Code Section: 0xFFEC2000 - 0xFFEC7000
+[    2.091] ReportStatusCodeRouterRuntimeDxe.efi: 0xFFEC9000 - 0xFFED3000
+[    2.092]   Code Section: 0xFFECA000 - 0xFFED1000
+[    2.092] [Variable]END_OF_DXE is signaled
+[    2.093] Initialize variable error flag (FF)
+[    2.099] PCI Bus First Scanning
+[    2.103] PciBus: Discovered PCI @ [00|00|00]  [VID = 0x1B36, DID = 0x0008]
+[    2.106] 
+[    2.108] PCI Bus Second Scanning
+[    2.109] PciBus: Discovered PCI @ [00|00|00]  [VID = 0x1B36, DID = 0x0008]
+[    2.109] 
+[    2.110] PciBus: Discovered PCI @ [00|00|00]  [VID = 0x1B36, DID = 0x0008]
+[    2.110] 
+[    2.113] PciHostBridge: SubmitResources for PciRoot(0x0)
+[    2.113] PciBus: HostBridge->SubmitResources() - Success
+[    2.114] PciHostBridge: NotifyPhase (AllocateResources)
+[    2.114]  RootBridge: PciRoot(0x0)
+[    2.114] PciBus: HostBridge->NotifyPhase(AllocateResources) - Success
+[    2.115] Process Option ROM: BAR Base/Length = 0/0
+[    2.116] PciBus: Resource Map for Root Bridge PciRoot(0x0)
+[    2.116] 
+[    2.119] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF7E1A18
+[    2.119] InstallProtocolInterface: 4CF5B200-68B8-4CA5-9EEC-B23E3F50029A FF7E05A8
+[    2.120] InstallProtocolInterface: 30CFE3E7-3DE1-4586-BE20-DEABA1B3B793 0
+[    2.152] [Bds]RegisterKeyNotify: 000C/0000 80000000/00 Success
+[    2.152] [Bds]RegisterKeyNotify: 0017/0000 80000000/00 Success
+[    2.152] [Bds]RegisterKeyNotify: 0000/000D 80000000/00 Success
+[    2.202] Terminal - Mode 0, Column = 80, Row = 25
+[    2.202] Terminal - Mode 1, Column = 80, Row = 50
+[    2.202] Terminal - Mode 2, Column = 100, Row = 31
+[    2.203] Terminal - Mode 3, Column = 128, Row = 40
+[    2.203] Terminal - Mode 4, Column = 160, Row = 42
+[    2.203] Terminal - Mode 5, Column = 240, Row = 56
+[    2.205] [2J[004D[=3h[2J[009DInstallProtocolInterface: 387477C1-69C7-11D2-8E39-00A0C969723B FF7DE4C0
+[    2.205] InstallProtocolInterface: DD9E7534-7762-4698-8C14-F58517A625AA FF7DE5A8
+[    2.206] InstallProtocolInterface: 387477C2-69C7-11D2-8E39-00A0C969723B FF7DE4D8
+[    2.206] InstallProtocolInterface: 09576E91-6D3F-11D2-8E39-00A0C969723B FF7DEB18
+[    2.211] InstallProtocolInterface: D3B36F2B-D551-11D4-9A46-0090273FC14D 0
+[    2.215] InstallProtocolInterface: D3B36F2C-D551-11D4-9A46-0090273FC14D 0
+[    2.215] InstallProtocolInterface: D3B36F2D-D551-11D4-9A46-0090273FC14D 0
+[    2.223] [2J[004D[8;056;240t[2J[016DRISC-V EDK2 firmware version 2.7
+[    2.225] Press ESCAPE within 5 seconds for boot options QemuLoadKernelImage: LoadImage(): Not Found
+[    2.386] [Bds]OsIndication: 0000000000000000
+[    2.386] [Bds]=============Begin Load Options Dumping ...=============
+[    2.386]   Driver Options:
+[    2.386]   SysPrep Options:
+[    2.386]   Boot Options:
+[    2.387]     Boot0000: UiApp 		 0x0109
+[    2.387]     Boot0001: EFI Internal Shell 		 0x0001
+[    2.387]   PlatformRecovery Options:
+[    2.388]     PlatformRecovery0000: Default PlatformRecovery 		 0x0001
+[    2.389] [Bds]=============End Load Options Dumping=============
+[    2.391] [Bds]BdsWait ...Zzzzzzzzzzzz...
+[    2.391] [Bds]BdsWait(5)..Zzzz...
+[    3.399] [Bds]BdsWait(4)..Zzzz...
+[    4.401] [Bds]BdsWait(3)..Zzzz...
+[    5.403] [Bds]BdsWait(2)..Zzzz...
+[    6.404] [Bds]BdsWait(1)..Zzzz...
+[    7.412] [Bds]Exit the waiting!
+[    7.415] [Bds]Stop Hotkey Service!
+[    7.416] [Bds]UnregisterKeyNotify: 000C/0000 Success
+[    7.416] [Bds]UnregisterKeyNotify: 0017/0000 Success
+[    7.416] [Bds]UnregisterKeyNotify: 0000/000D Success
+[    7.418] RamDiskAcpiCheck: Cannot locate the EFI ACPI Table Protocol, unable to publish RAM disks to NFIT.
+[    7.421] Memory  Previous  Current    Next   
+[    7.421]  Type    Pages     Pages     Pages  
+[    7.422] ======  ========  ========  ========
+[    7.422]   09    00000000  00000000  00000000
+[    7.422]   0A    00000000  00000000  00000000
+[    7.422]   00    00000000  00000000  00000000
+[    7.422]   06    0000012C  000000CA  0000012C
+[    7.422]   05    00000096  00000060  00000096
+[    7.426] [Bds]Booting EFI Internal Shell
+[    7.434] [Bds] Expand MemoryMapped(0xB,0x83A76010,0x83FE600F)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1) -> MemoryMapped(0xB,0x83A76010,0x83FE600F)/FvFile(7C04A583-9E3E-4F1C-AD65-E05268D0B4D1)
+[    7.435] InstallProtocolInterface: 5B1B31A1-9562-11D2-8E3F-00A0C969723B FF781D40
+[    7.440] Loading driver at 0x000FF31E000 EntryPoint=0x000FF31E240 Shell.efi
+[    7.442] InstallProtocolInterface: BC62157E-3E33-4FEC-9920-2D3B36D750DF FF7BD598
+[    7.442] ProtectUefiImageCommon - 0xFF781D40
+[    7.442]   - 0x00000000FF31E000 - 0x00000000000F2F40
+[    7.443] !!!!!!!!  Image Section Alignment(0x40) does not match Required Alignment (0x1000)  !!!!!!!!
+[    7.443] ProtectUefiImage failed to create image properties record
+[    7.503] [2J[001;001HInstallProtocolInterface: 387477C2-69C7-11D2-8E39-00A0C969723B FF7160A0
+[    7.505] InstallProtocolInterface: 752F3136-4E16-4FDC-A22A-E5F46812F4CA FF6F5F98
+[    7.505] InstallProtocolInterface: 6302D008-7F9B-4F30-87AC-60C9FEF5DA4E FF3A6050
+[    7.513] UEFI Interactive Shell v2.2
+[    7.517] EDK II
+[    7.519] UEFI v2.70 (EDK II, 0x00010000)
+[    7.527] [1m[33m[40mMapping table[0m[37m[40m
+[    7.529] [1m[37m[40mmap[0m[37m[40m: No mapping found.
+[   12.559] Press [1m[37m[40mESC[0m[37m[40m in 5 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[072DPress [1m[37m[40mESC[0m[37m[40m in 4 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[072DPress [1m[37m[40mESC[0m[37m[40m in 3 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[072DPress [1m[37m[40mESC[0m[37m[40m in 2 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.[072DPress [1m[37m[40mESC[0m[37m[40m in 1 seconds to skip [1m[33m[40mstartup.nsh[0m[37m[40m or any other key to continue.
+[  120.186] [1m[33m[40mShell> [0m[37m[40m

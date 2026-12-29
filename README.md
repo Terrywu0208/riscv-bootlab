@@ -101,6 +101,7 @@ different way of wasting time:
 ```
 configs/     pinned versions, kernel .config, QEMU command lines
 edk2/        BootLabPkg — the BootMarkDxe driver + minimal RiscVVirt patches
+patches/     the BootMarkDxe change as a single upstream-format patch
 uboot/       comparison chain: defconfig fragments, bootstage notes
 scripts/     build / run / measure (median-of-N) scripts
 tools/       Python parsers: serial log + dmesg → budget table
@@ -110,26 +111,78 @@ docs/        method, optimization log, break-and-recover report
 
 ## Status
 
-Project plan approved 2026-12-28. W1 environment smoke **passed**
-2026-12-29: self-built OpenSBI v1.9 → self-built EDK II
-(`edk2-stable202611`, RiscVVirt) → UEFI Interactive Shell on QEMU 9.2.4,
-with all versions pinned in `configs/versions.md`.
+**Project complete (W1–W6), 2026-12-29.** Plan approved 2026-12-28;
+every milestone below was executed and is documented in this repo.
+All timing is simulated (QEMU) — see the notice at the top.
 
-W2 **passed** 2026-12-29: Linux 6.18.71 (LTS) + BusyBox 1.38.0 boots
-through the EDK II chain to a shell (fw_cfg kernel path, `BOOT_OK`
-sentinel live), and `BootMarkDxe` timestamps DXE from inside
-(`BOOTMARK,ENTRY/READY` markers in the serial log). An FPDT spike was run
-and produced a documented negative result — upstream RiscVVirt publishes
-no FPDT even with the driver added — which is why BootMarkDxe exists.
-W3 **done** 2026-12-29: the five-stage budget table is published in
-[`results/budget/budget-v1.md`](results/budget/budget-v1.md) — n=5 TCG
-baseline (total median 4.253 s host time, simulated timing; kernel →
-shell is 74 % of it) plus an n=3 icount determinism check (firmware
-phase identical to the tick; kernel phase spreads ~9 % at `-smp 2`,
-reported as found). First optimisation targets are named from the
-initcall Top-20. The U-Boot bootstage comparison spike is deferred —
-see `results/budget/budget-uboot-v1.md` for the blocker. Next: W4/W5
-optimisations, each with its own A/B record.
+W1 environment smoke **passed**: self-built OpenSBI v1.9 → self-built
+EDK II (`edk2-stable202611`, RiscVVirt) → UEFI Interactive Shell on
+QEMU 9.2.4, with all versions pinned in `configs/versions.md`.
+
+W2 **passed**: Linux 6.18.71 (LTS) + BusyBox 1.38.0 boots through the
+EDK II chain to a shell (fw_cfg kernel path, `BOOT_OK` sentinel live),
+and `BootMarkDxe` timestamps DXE from inside (`BOOTMARK,ENTRY/READY`
+markers in the serial log). An FPDT spike produced a documented
+negative result — upstream RiscVVirt publishes no FPDT even with the
+driver added — which is why BootMarkDxe exists.
+
+W3 **done**: the five-stage budget table is published in
+[`results/budget/budget-v1.md`](results/budget/budget-v1.md) — n=5
+TCG baseline (total median 4.253 s host time, simulated timing;
+kernel → shell is 74.1 % of it) plus an n=3 icount determinism check
+(firmware phase identical to the tick; kernel phase spreads ~9 % at
+`-smp 2`, reported as found). One stage is honestly reported as not
+separable (SEC/PrePi — PEI-less platform, no serial output, no FPDT
+record), not assigned an invented number.
+
+W4/W5 **done**: four A/B experiments, each with its own record in
+[`docs/optimization-log/`](docs/optimization-log/). Two counted under
+the project's noise rule — removing IPv6 and removing PCI from the
+kernel (−10.2 % kernel segment each); removing the ISO 9660
+filesystem did not (honest "no significant difference", kept in the
+log). The combined kernel is published as
+[`results/budget/budget-v2.md`](results/budget/budget-v2.md):
+**total boot 4.253 s → 4.006 s, −5.8 %** (simulated timing, TCG,
+median of 5; the savings overlap, so the combined win is *not* the
+sum of the individual ones — v2 says so, and also publishes the
+−3.8 % figure against a contemporaneous baseline re-check). A
+production command line (no `initcall_debug`) on the same kernel
+measures 3.375 s total, reported as a separate line because it mixes
+in the removal of measurement overhead. Budget v2 also documents a
+discarded host-load-contaminated batch and its re-measurement — the
+numbers that are published are the ones that survived that check.
+
+W6 **done**: the break-and-recover exercise is documented in
+[`docs/break-and-recover/report.md`](docs/break-and-recover/report.md).
+One FDF line (`QemuKernelLoaderFsDxe`) was removed from the firmware
+image; the boot then silently fell through to the UEFI shell instead
+of Linux — no error anywhere, the OS simply never started. The cause
+was identified from the DEBUG serial log alone (a dispatch diff of
+exactly one driver against a kept good reference log, an empty BDS
+boot-option list, a failed `QemuLoadKernelImage`), the line was
+restored, and the boot recovered to `BOOT_OK` 189 s after the first
+broken boot — most of it the deliberate 120 s window spent proving
+the hang was real.
+
+W7 wrap-up: the BootMarkDxe change is packaged as a single
+upstream-format patch,
+[`patches/bootmarkdxe-riscvvirt.patch`](patches/bootmarkdxe-riscvvirt.patch)
+(verified to apply cleanly against a pristine `edk2-stable202611`
+extraction), ready for Terry's review before any edk2-devel posting —
+it has **not** been submitted anywhere. A resume backfill draft with
+the measured numbers filled in is at
+[`docs/resume-backfill.md`](docs/resume-backfill.md) — a draft for
+review only; no resume file has been touched.
+
+**Open item, stated plainly:** the U-Boot bootstage comparison spike
+is **blocked**, not done. The cloned upstream U-Boot tree tripped the
+sandbox environment's execution-risk check, which prohibits building
+or processing it; proceeding needs Terry's explicit approval (or a
+differently-supplied tree). The ready-to-run plan is in
+[`results/budget/budget-uboot-v1.md`](results/budget/budget-uboot-v1.md).
+No U-Boot numbers exist and none are claimed. VisionFive 2 hardware
+validation likewise remains future work, as the honesty notice at
+the top requires.
 
 ## License
 
