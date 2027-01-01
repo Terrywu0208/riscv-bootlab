@@ -1,0 +1,41 @@
+Debug-variant kernel config delta (B2 Task 2, kgdb)
+====================================================
+
+The debugging session uses a DEBUG VARIANT of the project's kernel.
+It is a separate artifact: the pinned budget kernels and the pinned
+budget config in configs/versions.md are unchanged.
+
+Base:    pinned budget-v2 combined config
+         sha256 17253f2e9c1ecf743726a67fbaf8e1881cc998d43fb1d11be40965e542b8e2d9
+Variant: same config plus the delta below
+         sha256 421126689ee72ac070bf1a90eeda8a7758eae3467674b4c40b6b5bf00d723d42
+Variant Image sha256:
+         463483f4bf27cb4881a4096b32d235b9ea00ec58f2b2fbbb727a5a07f4e745a2
+
+Deliberate changes (everything else in the diff is Kconfig
+auto-selection pulled in by these):
+
+  CONFIG_DEBUG_INFO=y
+    (CONFIG_DEBUG_INFO_NONE off, CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT
+    on) - DWARF for vmlinux and for the out-of-tree module (-g), so gdb
+    can map addresses to source lines and read local variables.
+  CONFIG_KGDB=y
+  CONFIG_KGDB_SERIAL_CONSOLE=y   (kgdboc over the UART)
+  CONFIG_KGDB_KDB is not set     (gdb-only; no in-kernel kdb shell)
+  CONFIG_MAGIC_SYSRQ=y, CONFIG_MAGIC_SYSRQ_DEFAULT_ENABLE=0x1
+    (so the guest can drop into kgdb with SysRq-g)
+  CONFIG_STRICT_MODULE_RWX is not set
+    Added after the first session attempt: on RISC-V, kgdb plants
+    software breakpoints with copy_to_kernel_nofault() stores.  With
+    strict module RWX, module text pages are read-only, the store
+    faults, and kgdb answers gdb's Z0 breakpoint-insert packets with
+    E14 - breakpoints silently never fire.  Relaxing strict module RWX
+    in this debug-only variant makes module text writable and Z0
+    inserts return OK.  This is one more reason the variant must never
+    be used as a production/budget kernel.
+
+Auto-selected by the above (recorded for completeness):
+  CONFIG_KPROBES=y, CONFIG_KRETPROBES=y, CONFIG_KRETPROBE_ON_RETHOOK=y,
+  CONFIG_RETHOOK=y, CONFIG_KPROBE_EVENTS=y, CONFIG_CONSOLE_POLL=y,
+  CONFIG_KGDB_HONOUR_BLOCKLIST=y, plus DEBUG_INFO bookkeeping symbols
+  (DEBUG_INFO_COMPRESSED_NONE etc.).

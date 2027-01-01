@@ -1,0 +1,52 @@
+set pagination off
+set confirm off
+set remotetimeout 120
+set print pretty on
+target remote @PTY@
+info registers pc sp
+continue
+echo \n=== STOPPED VIA SYSRQ-G ===\n
+bt 6
+python
+import gdb, re, time
+sect = {}
+deadline = time.time() + 30
+while time.time() < deadline:
+    log = open("@LOG@", "rb").read().decode("utf-8", "replace")
+    for m in re.finditer(r"SECT (\.[A-Za-z0-9_.]+) (0x[0-9a-f]+)", log):
+        sect[m.group(1)] = m.group(2)
+    if ".text" in sect and ".text.unlikely" in sect:
+        break
+    time.sleep(1)
+print("SECTIONS_FROM_GUEST:", sect)
+cmd = "add-symbol-file @KO@ " + sect[".text"]
+for name in sorted(sect):
+    if name != ".text":
+        cmd += " -s %s %s" % (name, sect[name])
+print("EXEC:", cmd)
+gdb.execute(cmd)
+print("ADDR trigger_write =", gdb.parse_and_eval("&trigger_write"))
+print("ADDR bootlab_state =", gdb.parse_and_eval("&bootlab_state"))
+print("VAL bootlab_state =", gdb.parse_and_eval("bootlab_state"))
+end
+info line bootlab-bugdemo-buggy.c:75
+set breakpoint always-inserted on
+break trigger_write
+break bootlab-bugdemo-buggy.c:75
+continue
+echo \n=== BP1: trigger_write entry ===\n
+bt
+info line *$pc
+continue
+echo \n=== BP2: line 75, st assigned, deref not yet executed ===\n
+info line *$pc
+print st
+print bootlab_state
+list
+stepi
+echo \n=== AFTER STEPI over the dereference ===\n
+info registers pc
+info line *$pc
+bt
+detach
+quit

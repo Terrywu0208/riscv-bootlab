@@ -14,7 +14,32 @@
 - Reduced total simulated boot time by 5.8% (4.253 s → 4.006 s, TCG median of 5; kernel segment −10.9%) by pruning unused kernel subsystems (IPv6, PCI) selected from initcall profiling, with per-change A/B measurements under a noise rule (≥5% shift and greater than baseline IQR); a third candidate (ISO 9660 filesystem) showed no significant difference and was not counted.
 - Diagnosed and recovered an intentionally induced silent boot hang — a firmware image silently missing one DXE driver — using DEBUG serial output alone (driver-dispatch diff against a kept reference log), returning the chain to a successful boot 189 s after the broken boot started, including a deliberate 120 s observation window used to prove the hang.
 
+## B2 expansion bullets (added 2027-01-01, drafted for Terry's choice)
+
+The three bullets above are the original plan set. The B2 expansion
+(device tree + kernel debugging, done to close gaps named in
+hiring-manager review) supports two more; whether they join, replace,
+or stay as interview material is Terry's call.
+
+- Authored a device tree for QEMU's RISC-V virt platform: dumped and decompiled the generated DTB, added a custom peripheral node (`bootlab,regtest-1.0`) backed by a reserved-memory register window with custom properties, and wrote the matching Linux platform driver — probe verified in the guest (OF enumeration → platform device → driver bind; DT property reads and register write/read-back values logged and matched against the authored DTS).
+- Root-caused a NULL-pointer dereference in an out-of-tree kernel module using kgdb over a serial console: reproduced the oops (load page fault, badaddr 0x4, epc inside module text), then in a live kgdb session set breakpoints in the module's write handler and inspected the state pointer — NULL — before the faulting line executed; fixed the missing NULL check and verified the trigger/arm/unload sequence runs clean.
+
 ## Drafter's notes (not part of the bullets)
+
+**B2 sources.** Device-tree bullet: `docs/device-tree/README.md`,
+`results/logs/b2-dt-serial.log`, `results/logs/b2-dt-guest-capture.txt`.
+Kernel-debugging bullet: `docs/kernel-debugging/README.md`, the full
+session transcript `results/logs/b2-kgdb-gdb-transcript.txt`, oops log
+`results/logs/b2-kgdb-oops.log`, fixed-run log
+`results/logs/b2-kgdb-fixed-run.log`. Wording discipline: the DT
+bullet says "register window backed by reserved memory" because that
+is what the device is — a DT-enumeration target, not a model of a
+real peripheral's hardware behaviour; the kgdb bullet says "kgdb
+over a serial console" because kgdboc on ttyS0 is the transport that
+was actually used (a debug-variant kernel with
+`CONFIG_STRICT_MODULE_RWX=n` was required for software breakpoints
+in module text — that finding is documented in the debugging README
+and is itself good interview material).
 
 **Sources.** Bullet 1: `results/budget/budget-v1.md` (n=5 TCG baseline,
 n=3 icount cross-check). Bullet 2: `results/budget/budget-v2.md` and

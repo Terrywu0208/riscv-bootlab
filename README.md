@@ -111,7 +111,7 @@ docs/        method, optimization log, break-and-recover report
 
 ## Status
 
-**Project complete (W1–W6), 2026-12-29.** Plan approved 2026-12-28;
+**Project complete (W1–W7) 2026-12-29; B2 expansion added 2027-01-01.** Plan approved 2026-12-28;
 every milestone below was executed and is documented in this repo.
 All timing is simulated (QEMU) — see the notice at the top.
 
@@ -163,6 +163,25 @@ boot-option list, a failed `QemuLoadKernelImage`), the line was
 restored, and the boot recovered to `BOOT_OK` 189 s after the first
 broken boot — most of it the deliberate 120 s window spent proving
 the hang was real.
+
+B2 expansion (2027-01-01, resume-gap repair): two additions aimed at
+gaps named by hiring-manager review — device tree implementation and
+kernel debugging. (1) Device tree:
+[`docs/device-tree/`](docs/device-tree/) — QEMU's generated virt DTB
+was dumped and decompiled, a custom peripheral node
+(`bootlab,regtest-1.0`, backed by a reserved-memory register window)
+was authored into the DTS, and a purpose-written platform driver
+probed it in the guest (OF enumeration → platform device → driver
+bind → DT property reads and register write/read-back verified, full
+evidence in the serial log). (2) Kernel debugging:
+[`docs/kernel-debugging/`](docs/kernel-debugging/) — an out-of-tree
+module with a deliberate NULL-pointer dereference was reproduced as
+an oops (badaddr 0x4), then root-caused in a **live kgdb session**
+over serial: breakpoints in the module's write handler proved the
+state pointer NULL before the faulting line executed; the fix
+(missing NULL check) was verified clean. The full gdb transcript is
+in the repo. Both additions are documented with their honest limits;
+neither changes any budget number above.
 
 W7 wrap-up: the BootMarkDxe change is packaged as a single
 upstream-format patch,

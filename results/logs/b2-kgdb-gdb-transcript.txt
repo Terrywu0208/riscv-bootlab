@@ -1,0 +1,93 @@
+0xffffffff8001c0c8 in arch_kgdb_breakpoint () at arch/riscv/kernel/kgdb.c:260
+260		asm(".global kgdb_compiled_break\n"
+pc             0xffffffff8001c0c8	0xffffffff8001c0c8 <arch_kgdb_breakpoint+8>
+sp             0xff200000000139f0	0xff200000000139f0
+[New Thread 50]
+[New Thread 51]
+
+Thread 3 received signal SIGTRAP, Trace/breakpoint trap.
+0xffffffff8001c0c8 in arch_kgdb_breakpoint () at arch/riscv/kernel/kgdb.c:260
+260		asm(".global kgdb_compiled_break\n"
+
+=== STOPPED VIA SYSRQ-G ===
+#0  0xffffffff8001c0c8 in arch_kgdb_breakpoint () at arch/riscv/kernel/kgdb.c:260
+#1  0xffffffff8010de3c in kgdb_breakpoint () at kernel/debug/debug_core.c:1213
+#2  0xffffffff8010deb8 in sysrq_handle_dbg (key=<optimized out>) at kernel/debug/debug_core.c:978
+#3  0xffffffff806c3774 in __handle_sysrq (key=103 'g', check_mask=check_mask@entry=false) at drivers/tty/sysrq.c:611
+#4  0xffffffff806c3e98 in write_sysrq_trigger (file=<optimized out>, buf=<optimized out>, count=<optimized out>, ppos=<optimized out>) at drivers/tty/sysrq.c:1221
+#5  0xffffffff803139ba in pde_write (pde=0xff60000001edd780, file=<optimized out>, buf=<optimized out>, count=<optimized out>, ppos=<optimized out>) at fs/proc/inode.c:330
+SECTIONS_FROM_GUEST: {'.text': '0xffffffff01917000', '.rodata': '0xffffffff0191c120', '.rodata.str1.8': '0xffffffff0191c000', '.text.unlikely': '0xffffffff01917074', '.init.text': '0xffffffff0191e000', '.exit.text': '0xffffffff019170ac', '.exit.data': '0xffffffff01919000', '.init.data': '0xffffffff01920000', '.sbss': '0xffffffff01919008', '.gnu.linkonce.this_module': '0xffffffff01919040'}
+EXEC: add-symbol-file /home/hatch/workspace/riscv-bootlab-w1/b2kgdb/modbuild/bootlab-bugdemo-buggy.ko 0xffffffff01917000 -s .exit.data 0xffffffff01919000 -s .exit.text 0xffffffff019170ac -s .gnu.linkonce.this_module 0xffffffff01919040 -s .init.data 0xffffffff01920000 -s .init.text 0xffffffff0191e000 -s .rodata 0xffffffff0191c120 -s .rodata.str1.8 0xffffffff0191c000 -s .sbss 0xffffffff01919008 -s .text.unlikely 0xffffffff01917074
+add symbol table from file "/home/hatch/workspace/riscv-bootlab-w1/b2kgdb/modbuild/bootlab-bugdemo-buggy.ko" at
+	.text_addr = 0xffffffff01917000
+	.exit.data_addr = 0xffffffff01919000
+	.exit.text_addr = 0xffffffff019170ac
+	.gnu.linkonce.this_module_addr = 0xffffffff01919040
+	.init.data_addr = 0xffffffff01920000
+	.init.text_addr = 0xffffffff0191e000
+	.rodata_addr = 0xffffffff0191c120
+	.rodata.str1.8_addr = 0xffffffff0191c000
+	.sbss_addr = 0xffffffff01919008
+	.text.unlikely_addr = 0xffffffff01917074
+ADDR trigger_write = 0xffffffff01917074 <trigger_write>
+ADDR bootlab_state = 0xffffffff01919010 <bootlab_state>
+VAL bootlab_state = 0x0 <__UNIQUE_ID_modinfo340>
+Line 75 of "bootlab-bugdemo-buggy.c" is at address 0xffffffff01917086 <trigger_write+18> but contains no code.
+Breakpoint 1 at 0xffffffff01917074: file bootlab-bugdemo-buggy.c, line 72.
+Breakpoint 2 at 0xffffffff01917086: file bootlab-bugdemo-buggy.c, line 75.
+[New Thread 71]
+[Switching to Thread 71]
+
+Thread 53 hit Breakpoint 1, trigger_write (file=0xff60000001ede900, buf=0x1defd0 <error: Cannot access memory at address 0x1defd0>, count=2, ppos=0xff2000000022be70) at bootlab-bugdemo-buggy.c:72
+72		struct bootlab_state *st = bootlab_state;
+
+=== BP1: trigger_write entry ===
+#0  trigger_write (file=0xff60000001ede900, buf=0x1defd0 <error: Cannot access memory at address 0x1defd0>, count=2, ppos=0xff2000000022be70) at bootlab-bugdemo-buggy.c:72
+#1  0xffffffff803139ba in pde_write (pde=0xff60000002a36900, file=<optimized out>, buf=<optimized out>, count=<optimized out>, ppos=<optimized out>) at fs/proc/inode.c:330
+#2  proc_reg_write (file=<optimized out>, buf=<optimized out>, count=<optimized out>, ppos=<optimized out>) at fs/proc/inode.c:342
+#3  0xffffffff8028f874 in vfs_write (file=file@entry=0xff60000001ede900, buf=buf@entry=0x1defd0 <error: Cannot access memory at address 0x1defd0>, count=<optimized out>, count@entry=2, pos=pos@entry=0xff2000000022be70) at fs/read_write.c:686
+#4  0xffffffff8028fcda in ksys_write (fd=<optimized out>, buf=0x1defd0 <error: Cannot access memory at address 0x1defd0>, count=2) at fs/read_write.c:740
+#5  0xffffffff8028fd60 in __do_sys_write (fd=<optimized out>, buf=<optimized out>, count=<optimized out>) at fs/read_write.c:751
+#6  __se_sys_write (fd=<optimized out>, buf=<optimized out>, count=<optimized out>) at fs/read_write.c:748
+#7  __riscv_sys_write (regs=<optimized out>) at fs/read_write.c:748
+#8  0xffffffff80ae8c2e in syscall_handler (regs=0xff2000000022bee0, syscall=<optimized out>) at arch/riscv/include/asm/syscall.h:112
+#9  do_trap_ecall_u (regs=0xff2000000022bee0) at arch/riscv/kernel/traps.c:347
+#10 0xffffffff80af50d2 in handle_exception () at arch/riscv/kernel/entry.S:203
+Backtrace stopped: frame did not save the PC
+Line 72 of "bootlab-bugdemo-buggy.c" starts at address 0xffffffff01917074 <trigger_write> and ends at 0xffffffff0191707e <trigger_write+10>.
+
+Thread 53 hit Breakpoint 2, trigger_write (file=0xff60000001ede900, buf=0x1defd0 <error: Cannot access memory at address 0x1defd0>, count=2, ppos=0xff2000000022be70) at bootlab-bugdemo-buggy.c:76
+76		st->trigger_count++;
+
+=== BP2: line 75, st assigned, deref not yet executed ===
+Line 76 of "bootlab-bugdemo-buggy.c" starts at address 0xffffffff01917086 <trigger_write+18> and ends at 0xffffffff01917088 <trigger_write+20>.
+$1 = (struct bootlab_state *) 0x0 <__UNIQUE_ID_modinfo340>
+$2 = (struct bootlab_state *) 0x0 <__UNIQUE_ID_modinfo340>
+71	{
+72		struct bootlab_state *st = bootlab_state;
+73		u32 magic;
+74	
+75		magic = st->magic;
+76		st->trigger_count++;
+77	
+78		pr_info("bootlab-bugdemo: BOOTLAB_BUGDEMO_TRIGGERED magic=0x%08x count=%u\n",
+79			magic, st->trigger_count);
+80		return count;
+0xffffffff01917088	78		pr_info("bootlab-bugdemo: BOOTLAB_BUGDEMO_TRIGGERED magic=0x%08x count=%u\n",
+
+=== AFTER STEPI over the dereference ===
+pc             0xffffffff01917088	0xffffffff01917088 <trigger_write+20>
+Line 78 of "bootlab-bugdemo-buggy.c" starts at address 0xffffffff01917088 <trigger_write+20> and ends at 0xffffffff01917090 <trigger_write+28>.
+#0  0xffffffff01917088 in trigger_write (file=0xff60000001ede900, buf=0x1defd0 <error: Cannot access memory at address 0x1defd0>, count=2, ppos=0xff2000000022be70) at bootlab-bugdemo-buggy.c:78
+#1  0xffffffff803139ba in pde_write (pde=0xff60000002a36900, file=<optimized out>, buf=<optimized out>, count=<optimized out>, ppos=<optimized out>) at fs/proc/inode.c:330
+#2  proc_reg_write (file=<optimized out>, buf=<optimized out>, count=<optimized out>, ppos=<optimized out>) at fs/proc/inode.c:342
+#3  0xffffffff8028f874 in vfs_write (file=file@entry=0xff60000001ede900, buf=buf@entry=0x1defd0 <error: Cannot access memory at address 0x1defd0>, count=<optimized out>, count@entry=2, pos=pos@entry=0xff2000000022be70) at fs/read_write.c:686
+#4  0xffffffff8028fcda in ksys_write (fd=<optimized out>, buf=0x1defd0 <error: Cannot access memory at address 0x1defd0>, count=2) at fs/read_write.c:740
+#5  0xffffffff8028fd60 in __do_sys_write (fd=<optimized out>, buf=<optimized out>, count=<optimized out>) at fs/read_write.c:751
+#6  __se_sys_write (fd=<optimized out>, buf=<optimized out>, count=<optimized out>) at fs/read_write.c:748
+#7  __riscv_sys_write (regs=<optimized out>) at fs/read_write.c:748
+#8  0xffffffff80ae8c2e in syscall_handler (regs=0xff2000000022bee0, syscall=<optimized out>) at arch/riscv/include/asm/syscall.h:112
+#9  do_trap_ecall_u (regs=0xff2000000022bee0) at arch/riscv/kernel/traps.c:347
+#10 0xffffffff80af50d2 in handle_exception () at arch/riscv/kernel/entry.S:203
+Backtrace stopped: frame did not save the PC
+[Inferior 1 (Remote target) detached]

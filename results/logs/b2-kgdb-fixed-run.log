@@ -1,0 +1,289 @@
+
+[expect] attached to /dev/pts/1; waiting for BOOT_OK
+
+OpenSBI v1.9
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 2
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 356 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 100 KB
+Firmware Heap Offset        : 0x4f000
+Firmware Heap Size          : 40 KB (total), 0 KB (reserved), 14 KB (used), 25 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1664 B (used), 2432 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : time,rfnc,ipi,base,hsm,srst,pmu,dbcn,fwft,legacy,dbtr,sse,mpxy
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Init Order          : 0xffffffff
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0x0*,0x1*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 Wid                 : unsupported
+Domain0 Widdeleg            : unsupported
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu,f,d
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+Boot HART M-mode World ID   : unsupported
+[    0.000000] Booting Linux on hartid 0
+[    0.000000] Linux version 6.18.71 (root@htch-runtime) (riscv64-conda-linux-gnu-gcc (conda-forge gcc 15.3.0-10) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #11 SMP Fri Jan  1 08:50:10 UTC 2027
+[    0.000000] random: crng init done
+[    0.000000] Machine model: riscv-virtio,qemu
+[    0.000000] SBI specification v3.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10009
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] SBI SRST extension detected
+[    0.000000] SBI DBCN extension detected
+[    0.000000] SBI FWFT extension detected
+[    0.000000] earlycon: sbi0 at I/O port 0x0 (options '')
+[    0.000000] printk: legacy bootconsole [sbi0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x000000008003ffff (256 KiB) nomap non-reusable mmode_resv1@80000000
+[    0.000000] OF: reserved mem: 0x0000000080040000..0x000000008005ffff (128 KiB) nomap non-reusable mmode_resv0@80040000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000008005ffff]
+[    0.000000]   node   0: [mem 0x0000000080060000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000] SBI HSM extension detected
+[    0.000000] riscv: base ISA extensions acdfhim
+[    0.000000] riscv: ELF capabilities acdfim
+[    0.000000] Queued spinlock using Ziccrse: enabled
+[    0.000000] percpu: Embedded 31 pages/cpu s87128 r8192 d31656 u126976
+[    0.000000] Kernel command line: console=ttyS0 earlycon=sbi
+[    0.000000] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x00000000fca00000-0x00000000fcc00000] (2MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 64 local interrupts mapped
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns
+[    0.000141] sched_clock: 64 bits at 10MHz, resolution 100ns, wraps every 4398046511100ns
+[    0.001004] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[    0.017261] Console: colour dummy device 80x25
+[    0.021175] Calibrating delay loop (skipped), value calculated using timer frequency.. 20.00 BogoMIPS (lpj=40000)
+[    0.022608] pid_max: default: 32768 minimum: 301
+[    0.030889] LSM: initializing lsm=capability
+[    0.035838] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.036745] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.106254] riscv: ELF compat mode supported
+[    0.111617] ASID allocator using 16 bits (65536 entries)
+[    0.116358] rcu: Hierarchical SRCU implementation.
+[    0.116899] rcu: 	Max phase no-delay instances is 1000.
+[    0.119831] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.126381] EFI services will not be available.
+[    0.128718] smp: Bringing up secondary CPUs ...
+[    0.147487] smp: Brought up 1 node, 2 CPUs
+[    0.157799] Memory: 2010012K/2097152K available (11212K kernel code, 5111K rwdata, 4096K rodata, 3626K init, 566K bss, 82812K reserved, 0K cma-reserved)
+[    0.181176] devtmpfs: initialized
+[    0.202200] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.203439] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.213704] pinctrl core: initialized pinctrl subsystem
+[    0.227583] DMI not present or invalid.
+[    0.235506] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.241753] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.243265] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.244538] audit: initializing netlink subsys (disabled)
+[    0.249168] audit: type=2000 audit(0.208:1): state=initialized audit_enabled=0 res=1
+[    0.253983] thermal_sys: Registered thermal governor 'step_wise'
+[    0.255303] cpuidle: using governor menu
+[    0.261290] SBI misaligned access exception delegation ok
+[    0.284679] cpu1: Ratio of byte access time to unaligned word access is 7.59, unaligned accesses are fast
+[    0.309407] cpu0: Ratio of byte access time to unaligned word access is 8.50, unaligned accesses are fast
+[    0.360578] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.361371] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.368647] ACPI: Interpreter disabled.
+[    0.369849] iommu: Default domain type: Translated
+[    0.370202] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.375586] SCSI subsystem initialized
+[    0.379227] usbcore: registered new interface driver usbfs
+[    0.380076] usbcore: registered new interface driver hub
+[    0.380682] usbcore: registered new device driver usb
+[    0.384580] Advanced Linux Sound Architecture Driver Initialized.
+[    0.417330] clocksource: Switched to clocksource riscv_clocksource
+[    0.429437] pnp: PnP ACPI: disabled
+[    0.479336] NET: Registered PF_INET protocol family
+[    0.481419] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.492602] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.502530] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.503400] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.504354] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.506001] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.506642] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.509118] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.516628] RPC: Registered named UNIX socket transport module.
+[    0.517180] RPC: Registered udp transport module.
+[    0.517472] RPC: Registered tcp transport module.
+[    0.517727] RPC: Registered tcp-with-tls transport module.
+[    0.518040] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.569063] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    0.585310] NFS: Registering the id_resolver key type
+[    0.586338] Key type id_resolver registered
+[    0.586663] Key type id_legacy registered
+[    0.587373] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.587862] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.596523] 9p: Installing v9fs 9p2000 file system support
+[    0.599761] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[    0.609067] io scheduler mq-deadline registered
+[    0.609586] io scheduler kyber registered
+[    0.610284] io scheduler bfq registered
+[    0.681630] riscv-plic: plic@c000000: mapped 95 interrupts with 2 handlers for 4 contexts.
+[    0.701231] Unpacking initramfs...
+[    0.706916] Freeing initrd memory: 1160K
+[    0.900639] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.923086] printk: legacy console [ttyS0] disabled
+[    0.956275] 10000000.serial: ttyS0 at MMIO 0x10000000 (irq = 12, base_baud = 230400) is a 16550A
+[    0.959478] printk: legacy console [ttyS0] enabled
+[    0.959478] printk: legacy console [ttyS0] enabled
+[    0.960828] printk: legacy bootconsole [sbi0] disabled
+[    0.960828] printk: legacy bootconsole [sbi0] disabled
+[    1.025084] loop: module loaded
+[    1.061921] usbcore: registered new interface driver uas
+[    1.064082] usbcore: registered new interface driver usb-storage
+[    1.066781] mousedev: PS/2 mouse device common for all mice
+[    1.082431] goldfish_rtc 101000.rtc: registered as rtc0
+[    1.085427] goldfish_rtc 101000.rtc: setting system clock to 2027-01-01T08:54:24 UTC (1798793664)
+[    1.098334] sdhci: Secure Digital Host Controller Interface driver
+[    1.099660] sdhci: Copyright(c) Pierre Ossman
+[    1.102204] Synopsys Designware Multimedia Card Interface Driver
+[    1.105167] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.108764] usbcore: registered new interface driver usbhid
+[    1.109223] usbhid: USB HID core driver
+[    1.111069] riscv-pmu-sbi: SBI PMU extension is available
+[    1.112569] riscv-pmu-sbi: 16 firmware and 18 hardware counters
+[    1.113505] riscv-pmu-sbi: Perf sampling/filtering is not supported as sscof extension is not available
+[    1.176438] NET: Registered PF_PACKET protocol family
+[    1.181302] 9pnet: Installing 9P2000 support
+[    1.183228] Key type dns_resolver registered
+[    3.975753] clk: Disabling unused clocks
+[    3.976629] PM: genpd: Disabling unused power domains
+[    3.977151] ALSA device list:
+[    3.977448]   No soundcards found.
+[    4.060494] Freeing unused kernel image (initmem) memory: 3624K
+[    4.062206] Run /init as init process
+KERNEL_ALIVE uptime=4.15 3.08
+BOOT_OK riscv-bootlab
+~ # 
+[expect] BOOT_OK seen; waiting for shell prompt
+
+[expect] cmd[0]: insmod /bootlab-bugdemo-fixed.ko; echo INSMOD_RC=$?
+insmod /bootlab-bugdemo-fixed.ko; echo INSMOD_RC=$?
+[    6.785609] bootlab_bugdemo_fixed: loading out-of-tree module taints kernel.
+[    6.793890] bootlab-bugdemo: loaded (fixed version - trigger before arm returns -ENODEV)
+INSMOD_RC=0
+~ # echo __B2DONE_0__
+__B2DONE_0__
+~ # 
+[expect] cmd[0] done
+
+[expect] cmd[1]: (echo 1 > /proc/bootlab_bug/trigger); echo TRIGGER_RC=$?
+(echo 1 > /proc/bootlab_bug/trigger); echo TRIGGER_RC=$?
+[    8.823196] bootlab-bugdemo: BOOTLAB_BUGDEMO_NOT_ARMED - write to /proc/bootlab_bug/arm first
+sh: write error: No such device
+TRIGGER_RC=1
+~ # echo __B2DONE_1__
+__B2DONE_1__
+~ # 
+[expect] cmd[1] done
+
+[expect] cmd[2]: echo 1 > /proc/bootlab_bug/arm; echo ARM_RC=$?
+echo 1 > /proc/bootlab_bug/arm; echo ARM_RC=$?
+[   10.853841] bootlab-bugdemo: BOOTLAB_BUGDEMO_ARMED state=ff60000001c479b0 magic=0xb0071ab5
+ARM_RC=0
+~ # echo __B2DONE_2__
+__B2DONE_2__
+~ # 
+[expect] cmd[2] done
+
+[expect] cmd[3]: (echo 1 > /proc/bootlab_bug/trigger); echo TRIGGER_RC=$?
+(echo 1 > /proc/bootlab_bug/trigger); echo TRIGGER_RC=$?
+[   12.890486] bootlab-bugdemo: BOOTLAB_BUGDEMO_TRIGGERED magic=0xb0071ab5 count=1
+TRIGGER_RC=0
+~ # echo __B2DONE_3__
+__B2DONE_3__
+~ # 
+[expect] cmd[3] done
+
+[expect] cmd[4]: rmmod bootlab_bugdemo_fixed; echo RMMOD_RC=$?
+rmmod bootlab_bugdemo_fixed; echo RMMOD_RC=$?
+[   14.913636] bootlab-bugdemo: unloaded
+RMMOD_RC=0
+~ # echo __B2DONE_4__
+__B2DONE_4__
+~ # 
+[expect] cmd[4] done
+
+[expect] cmd[5]: echo RUN_C_DONE
+echo RUN_C_DONE
+RUN_C_DONE
+~ # echo __B2DONE_5__
+__B2DONE_5__
+~ # 
+[expect] cmd[5] done
+
+[expect] sending poweroff
+poweroff
+~ # 
